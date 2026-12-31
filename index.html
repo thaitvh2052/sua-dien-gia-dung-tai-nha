@@ -3240,6 +3240,12 @@ body[data-authenticated="true"] #view-tech [data-screen="toi"] .bookcard{margin-
 .scan-rect .scanline{display:block;left:0;right:0}
 .access-face-box{display:grid;gap:6px}
 .access-face-box[hidden]{display:none}
+/* Quét gương mặt đăng ký xong hiện avatar ngay cạnh nút quét */
+.face-avatar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.face-avatar-row .btn{flex:1 1 180px}
+.face-avatar-preview{width:64px;height:64px;flex:none;border-radius:18px;object-fit:cover;
+  border:2px solid var(--sky,#7DD3FC);background:#EAF4FC;display:block}
+.face-avatar-preview[hidden]{display:none}
 /* Giống VNPT/Viettel: bỏ kiểu coi mô phỏng (chọn cỡ máy, viền máy,
    thanh trạng thái giả). Một link: điện thoại vào thẳng app đầy màn
    hình, máy tính vào web, thẻ App ở hông phải web để vào app. */
@@ -3559,6 +3565,110 @@ body:has(.sheet.open),body:has(.face-scan.open){
   .face-scan.live{width:min(640px,100vw);left:50%;
     transform:translateX(-50%)}
 }
+
+/* ===== ĐẦU XANH THU NGẮN (chốt cuối) =====
+   Viền xanh trên cùng ép sát hàng logo/tên + số điện thoại:
+   không khoảng trống thừa trên/dưới. Không cộng safe-area-inset-top
+   nữa — trình duyệt trong app (Zalo…) báo inset của thanh trạng thái
+   dù đã có thanh địa chỉ ở trên, cộng vào là đầu xanh phình cao,
+   logo lọt thỏm giữa khoảng xanh trống. Thẻ menu trang chủ vẫn
+   chồng nhẹ lên mép dưới đầu xanh như cũ, chỉ ngắn lại theo. */
+.phone .idhead .wrap{padding-top:7px;padding-bottom:22px}
+.phone.subscreen .idhead .wrap,.phone.gui-screen .idhead .wrap,
+#view-tech .phone .idhead .wrap{padding-top:7px;padding-bottom:8px}
+.phone.gui-screen .mini-devices{margin-top:7px}
+.phone .home-menu{margin-top:-14px}
+#view-home .idhead .wrap{padding-top:9px;padding-bottom:30px}
+#view-home .hello{margin-top:7px}
+#view-home .home-menu{margin-top:-20px}
+
+/* ===== KÉO SÁT DƯỚI VẪN THẤY NÚT TIẾP TỤC (chốt cuối) =====
+   Anh báo kéo sát dưới vẫn mất nút: chỉ chừa khoảng đệm cuối trang
+   chưa đủ trên máy thật (trình duyệt trong app, thanh địa chỉ co
+   giãn). Nay ghim nút Tiếp tục dính ngay trên menu dưới trong màn
+   Tình trạng — kéo tới đâu nút cũng hiện trọn và bấm được, không
+   cần kéo hết cỡ; đồng thời chừa đáy rộng hơn để nội dung cuối
+   màn nào cũng kéo qua khỏi menu dưới. */
+html{scroll-padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.phone .phone-body{
+  padding-bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#clientStep2 .stack{position:sticky;z-index:45;
+  bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  justify-items:center;pointer-events:none}
+#clientNext2{pointer-events:auto;
+  scroll-margin-bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* ===== APP VỪA MỌI THIẾT BỊ — KHÔNG CÒN NÚT BỊ CHE Ở ĐÁY (chốt cuối) =====
+   Cách cũ: menu dưới cố định (fixed) đè lên trang cuộn, chừa đệm đáy
+   bằng số px đoán trước — máy này đủ, máy khác (trình duyệt trong
+   app, thanh địa chỉ, thanh điều hướng Android, cỡ chữ lớn) lại
+   thiếu, kéo sát đáy vẫn mất nút cuối.
+   Cách mới, đúng kiểu app nhà mạng: app là một khung cao đúng chiều
+   cao màn hình THẬT của máy đang mở (--appvh đo bằng innerHeight,
+   đổi theo từng máy/xoay máy/thanh địa chỉ). Đầu xanh và menu dưới
+   là hai hàng riêng đứng yên trong khung, menu dưới KHÔNG đè lên
+   nội dung nữa; phần giữa là vùng cuộn duy nhất, kéo tới sát đáy là
+   thấy trọn nút cuối nằm ngay trên menu dưới, ở mọi thiết bị.
+   Web trang chủ / web nội bộ không đổi: vẫn cuộn trang như cũ. */
+:root{--appvh:100vh}
+@supports (height:100dvh){:root{--appvh:100dvh}}
+body.app-open{height:var(--appvh)!important;min-height:0!important;
+  overflow:hidden!important;overflow-x:clip!important;padding-bottom:0!important}
+#view-client.active,#view-tech.active{height:100%!important;min-height:0!important;
+  overflow:hidden!important;padding:0}
+body.app-open .phone-stage{height:100%!important;min-height:0!important;
+  overflow:hidden!important;padding:0}
+body.app-open .phone{height:100%!important;min-height:0!important;
+  overflow:hidden!important;display:flex;flex-direction:column}
+body.app-open .phone .idhead{position:relative;top:auto;flex:none;z-index:40}
+body.app-open .phone .home-menu{position:relative;top:auto;flex:none;z-index:35}
+body.app-open .phone.subscreen .home-menu{display:none}
+body.app-open .phone .phone-body{flex:1 1 auto;min-height:0!important;
+  height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+  padding-bottom:28px;scroll-padding-bottom:24px;scrollbar-width:none}
+body.app-open .phone .phone-body::-webkit-scrollbar{width:0;height:0;display:none}
+body.app-open .phone .appnav{position:relative;left:auto;bottom:auto;
+  transform:none;flex:none;width:100%;z-index:50}
+/* Màn Khách/Nội bộ: khối đăng nhập giữa vùng cuộn thật, không tính
+   theo chiều cao máy mô phỏng nữa */
+body.app-open .appscreen[data-screen="toi"].active{min-height:100%}
+/* Lưới việc dính sát đầu vùng cuộn (đầu xanh đã đứng yên ở ngoài) */
+body.app-open .phone .job-board{top:-12px}
+body.app-open #view-client [id],body.app-open #view-tech [id]{scroll-margin-top:10px}
+/* Nút Tiếp tục dính ngay trên menu dưới: menu không còn đè nội dung
+   nên chỉ chừa 10px, kéo tới đâu cũng thấy trọn nút */
+body.app-open #clientStep2 .stack{bottom:10px}
+body.app-open #clientNext2{scroll-margin-bottom:24px}
+/* Thông báo nhắc việc nổi trên menu dưới, không che menu */
+body.app-open .reminder-panel{
+  bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+/* Máy thấp / xoay ngang: thu menu trên lại, nhường chỗ vùng cuộn */
+@media (max-height:560px){
+  body.app-open .phone .tile{min-height:56px;padding:4px 1px 5px}
+  body.app-open .phone .tile .ring{width:min(36px,100%)}
+  body.app-open .phone .need>button{min-height:44px;padding:6px 12px}
+}
+
+/* ===== KHÔNG KHOẢNG TRỐNG Ở DƯỚI (chốt cuối) =====
+   Màn Trang chủ nội dung ngắn hơn chiều cao máy nên hở một khoảng
+   trống lớn giữa thẻ việc cuối và menu dưới. Nay vùng cuộn là cột
+   flex, màn đang mở giãn hết chiều cao còn lại; riêng Trang chủ
+   khách: khung ưu đãi và ba thẻ việc được gọi nhiều cùng giãn
+   theo tỉ lệ lấp kín tới sát menu dưới — máy cao hay thấp cũng
+   không còn khoảng trống, thẻ cuối nằm ngay trên menu. Máy thấp
+   nội dung dài hơn màn hình thì vẫn cuộn như cũ, không bị ép. */
+body.app-open .phone .phone-body{display:flex;flex-direction:column;
+  padding-bottom:12px}
+body.app-open .phone .appscreen.active{flex:1 0 auto;min-height:0}
+body.app-open .appscreen[data-screen="toi"].active{min-height:0}
+#view-client .appscreen[data-screen="home"].active{
+  display:flex;flex-direction:column}
+#view-client .appscreen[data-screen="home"] .promo{
+  flex:1 1 auto;min-height:148px}
+#view-client .appscreen[data-screen="home"] .sec-title{flex:none}
+#view-client .appscreen[data-screen="home"] #clientPopular{
+  flex:1.3 1 auto;grid-auto-rows:1fr}
 </style>
 </head>
 <body data-authenticated="false">
@@ -4458,8 +4568,11 @@ body:has(.sheet.open),body:has(.face-scan.open){
             </div>
             <div class="field">
               <label>Đăng ký gương mặt user</label>
-              
-              <p class="hint" id="staffFaceStatus" role="status" aria-live="polite">Khai báo user trên web; đăng ký gương mặt và chấm công trong app nhân viên.</p>
+              <div class="face-avatar-row">
+                <img class="face-avatar-preview" id="staffFaceAvatarPreview" alt="Avatar từ hình quét gương mặt" hidden>
+                <button class="btn ghost" type="button" id="staffFaceBtn">Quét gương mặt đăng ký</button>
+              </div>
+              <p class="hint" id="staffFaceStatus" role="status" aria-live="polite">Quét gương mặt đăng ký là hình quét được gắn vào avatar ngay.</p>
             </div>
             <div class="field">
               <label for="staffWage">Lương tháng khai báo (đ)</label>
@@ -4684,7 +4797,7 @@ body:has(.sheet.open),body:has(.face-scan.open){
             <p><b>E. App nhân viên — Ngày công của cá nhân</b></p>
             <ul>
               <li>Nhân viên đăng nhập user của mình, vào mục <b>Ngày công</b> ở menu dưới: đây là ngày công của cá nhân, không chọn nhân sự, không quét gương mặt gửi quản lý. Mặc định xem cả tháng này; đổi <b>Từ ngày – Đến ngày</b> là tổng ngày công, công vượt, số giờ vượt và lưới đơn giá/thành tiền/tổng cộng nhảy theo kỳ đã chọn. Xin ứng lương nhập số tiền + lý do rồi bấm <b>Chuyển</b>.</li>
-              <li><b>Đăng ký gương mặt</b>: chụp mẫu gương mặt của nhân sự đang chọn. Trang ghi trạng thái đã quét mẫu hoặc chờ xác thực; <b>ảnh gương mặt không lưu lên Drive</b>.</li>
+              <li><b>Đăng ký gương mặt</b>: quét gương mặt của nhân sự đang chọn, <b>quét xong hình gắn vào avatar ngay</b> và đồng bộ như hình đại diện. Trang ghi trạng thái đã quét mẫu hoặc chờ xác thực; ảnh quét chấm công/vào ca không lưu.</li>
               <li><b>Quét gương mặt chấm công</b>: chụp gương mặt. Máy/trình duyệt hỗ trợ kiểm tra gương mặt thì trang kiểm tra trong khung có đúng một gương mặt rõ; chưa thấy mặt hoặc có nhiều mặt thì báo quét lại.</li>
               <li>Lượt quét gương mặt hiện <b>Chờ quản lý xác nhận</b>. Web quản lý bấm <b>Xác nhận đúng người</b> xong mới tính vào lương. Cách này tránh chấm hộ và không lưu ảnh sinh trắc trên Drive.</li>
               <li><b>Chấm công tay</b>: chỉ Quản lý ghi công ngay, không chờ xác nhận. Nhân viên quét gương mặt gửi Quản lý xác nhận, xem lương của mình và xin ứng; không chấm tay, không xác nhận công và không xem lương người khác. Một nhân sự tối đa 1 công cho một ngày; ngày tương lai không chấm được.</li>
@@ -6997,7 +7110,8 @@ function closeFaceScan(){
 /* Quét mặt bằng camera ngay trong khung: vào/ra ca, đăng ký user mới,
    khai báo nhân sự, chấm công. Quét trực tiếp, không up hình: camera
    bị chặn thì ở lại khung quét, cho phép camera rồi quét lại.
-   Ảnh chỉ kiểm tra trong máy, không lưu. */
+   Quét đăng ký: hình quét gắn vào avatar ngay. Quét chấm công/vào ca:
+   ảnh chỉ kiểm tra trong máy, không lưu. */
 function startFaceCamera(){
   var box = $("#faceScan"), note = $("#faceScanNote"), shot = $("#faceScanShot");
   if (!box) return;
@@ -7097,7 +7211,7 @@ function openFaceScan(purpose, faceInput, onPhoto, titleOverride){
 function checkRegisterFace(file, done){
   var check = (typeof detectFaceInPhoto === "function")
     ? detectFaceInPhoto : function(f, cb){ cb({ supported:false, faces:null }); };
-  /* Mặt khai báo dán avatar luôn: cắt vuông giữa khung làm avatar */
+  /* Quét đăng ký gắn avatar ngay: cắt vuông giữa khung làm avatar */
   var avatar = "";
   var url = URL.createObjectURL(file);
   var img = new Image();
@@ -7126,8 +7240,8 @@ function checkRegisterFace(file, done){
         done({ ok:true, supported:!!result.supported, avatar:avatar,
           at:new Date().toISOString(),
           msg: result.supported
-            ? "Đã nhận dạng đúng gương mặt ✓ · đã dán làm avatar"
-            : "Đã quét gương mặt, chờ quản lý xác nhận đúng người · đã dán làm avatar" });
+            ? "Đã nhận dạng đúng gương mặt ✓ · hình quét đã gắn vào avatar"
+            : "Đã quét gương mặt, chờ quản lý xác nhận đúng người · hình quét đã gắn vào avatar" });
       }
     });
   }
@@ -7982,9 +8096,12 @@ function renderTechAccess(){
       '<div id="accessConfirmBox" hidden><label for="accessLoginPass2">' + ic(IC.lock, 14) + 'Nhập lại password</label>' +
         '<input id="accessLoginPass2" type="password" autocomplete="new-password" placeholder="Nhập lại đúng password trên"></div>' +
       '<div class="access-face-box" id="accessFaceBox" hidden>' +
-        '<button class="btn ghost" type="button" id="accessFaceBtn">Quét gương mặt đăng ký</button>' +
+        '<div class="face-avatar-row">' +
+          '<img class="face-avatar-preview" id="accessFaceAvatar" alt="Avatar từ hình quét gương mặt" hidden>' +
+          '<button class="btn ghost" type="button" id="accessFaceBtn">Quét gương mặt đăng ký</button>' +
+        '</div>' +
         '<p class="access-face-status" id="accessFaceStatus" role="status" aria-live="polite">' +
-        'Số mới quét mặt đúng mới vào được.</p>' +
+        'Số mới quét mặt đúng mới vào được. Quét xong hình gắn vào avatar ngay.</p>' +
         '</div>' +
       '<div class="access-actions">' +
         '<button class="btn primary" type="button" id="accessLoginBtn">' + ic(IC.login) +
@@ -8012,7 +8129,11 @@ function renderTechAccess(){
   $("#accessLoginName").addEventListener("input", function(){
     pendingRegFace = null;
     var st = $("#accessFaceStatus");
-    if (st){ st.textContent = "Số mới quét mặt đúng mới vào được."; st.className = "access-face-status"; }
+    if (st){ st.textContent = "Số mới quét mặt đúng mới vào được. Quét xong hình gắn vào avatar ngay."; st.className = "access-face-status"; }
+    var av0 = $("#accessFaceAvatar");
+    if (av0){ av0.hidden = true; av0.removeAttribute("src"); }
+    var btn0 = $("#accessFaceBtn");
+    if (btn0) btn0.textContent = "Quét gương mặt đăng ký";
     refreshAccessMode();
   });
   function handleRegisterFace(file){
@@ -8021,6 +8142,15 @@ function renderTechAccess(){
     if (st) st.textContent = "Đang nhận dạng gương mặt…";
     checkRegisterFace(file, function(result){
       pendingRegFace = result.ok ? result : null;
+      /* Quét xong gắn avatar ngay: hiện hình quét làm avatar tại chỗ,
+         đăng ký xong avatar này vào hồ sơ nhân viên luôn. */
+      var av = $("#accessFaceAvatar");
+      if (av){
+        if (result.ok && result.avatar){ av.src = result.avatar; av.hidden = false; }
+        else { av.hidden = true; av.removeAttribute("src"); }
+      }
+      var btn = $("#accessFaceBtn");
+      if (btn) btn.textContent = result.ok ? "Quét lại gương mặt đăng ký" : "Quét gương mặt đăng ký";
       if (st){
         st.textContent = result.msg;
         st.className = "access-face-status " + (result.ok ? "ok" : "warn");
@@ -11215,18 +11345,26 @@ function renderStaffDetail(){
     });
   });
 }
+/* Hiện avatar ngay tại chỗ quét đăng ký gương mặt (form nhân sự web) */
+function showStaffFaceAvatar(dataUrl){
+  var img = $("#staffFaceAvatarPreview");
+  if (!img) return;
+  if (dataUrl){ img.src = dataUrl; img.hidden = false; }
+  else { img.hidden = true; img.removeAttribute("src"); }
+}
 function fillStaffForm(staff){
   if (!staff) return;
   normalizeStaffProfile(staff);
   editingStaffId = staff.id;
   pendingStaffAvatar = staff.avatar || "";
   pendingStaffFace = null;
+  showStaffFaceAvatar(staff.avatar || "");
   var faceSt2 = $("#staffFaceStatus");
   if (faceSt2) faceSt2.textContent = staff.faceStatus === "enrolled"
-    ? "User này đã đăng ký gương mặt trong app."
+    ? "User này đã đăng ký gương mặt. Quét lại là hình mới gắn vào avatar ngay."
     : staff.faceStatus === "pending"
-      ? "Gương mặt user này đang chờ xác nhận trong app."
-      : "User này chưa đăng ký gương mặt. Đăng ký trong app nhân viên.";
+      ? "Gương mặt user này đang chờ xác nhận. Quét lại là hình mới gắn vào avatar ngay."
+      : "User này chưa đăng ký gương mặt. Quét đăng ký là hình gắn vào avatar ngay.";
   $("#staffName").value = staff.name || "";
   $("#staffAccessRole").value = staff.accessRole || "staff";
   $("#staffPhone").value = formatPhone(staff.phone);
@@ -11244,8 +11382,9 @@ function clearStaffForm(){
   editingStaffId = "";
   pendingStaffAvatar = "";
   pendingStaffFace = null;
+  showStaffFaceAvatar("");
   var faceSt = $("#staffFaceStatus");
-  if (faceSt) faceSt.textContent = "Khai báo user trên web; đăng ký gương mặt và chấm công trong app nhân viên.";
+  if (faceSt) faceSt.textContent = "Quét gương mặt đăng ký là hình quét được gắn vào avatar ngay.";
   $("#staffForm").reset();
   $("#staffOpening").value = "0";
   $("#staffStandardDays").value = "26";
@@ -11722,6 +11861,32 @@ function handleFacePhoto(file){
   var staff = staffById(action.staffId);
   if (!staff) return;
   setFaceStatus("Đang kiểm tra gương mặt của " + staff.name + "…");
+  /* Đăng ký gương mặt: quét xong lấy hình đó gắn vào avatar ngay,
+     hiện luôn ở đầu app/lưới nhân sự và đồng bộ Drive. */
+  if (action.mode === "enroll"){
+    checkRegisterFace(file, function(result){
+      if (!result.ok){
+        setFaceStatus(result.msg, "warn");
+        toast(result.msg);
+        return;
+      }
+      if (result.avatar){
+        staff.avatar = result.avatar;
+        staff.avatarPosX = 50; staff.avatarPosY = 50;
+      }
+      staff.faceStatus = result.supported ? "enrolled" : "pending";
+      staff.faceAt = result.at || new Date().toISOString();
+      renderStaff(); renderKpi();
+      if (typeof applyAccessUI === "function") applyAccessUI(false);
+      if (typeof dgAutoSync === "function") dgAutoSync();
+      setFaceStatus(result.supported
+        ? "Đã đăng ký gương mặt cho " + staff.name + " ✓ · hình quét đã gắn vào avatar ngay."
+        : "Đã quét gương mặt cho " + staff.name + ", hình quét đã gắn vào avatar ngay · chờ quản lý xác nhận đúng người.",
+        result.supported ? "ok" : "warn");
+      toast("Đã gắn hình quét vào avatar của " + staff.name);
+    });
+    return;
+  }
   detectFaceInPhoto(file, function(result){
     if (result.error){
       setFaceStatus("Không đọc được ảnh gương mặt, quét lại giúp em.", "warn");
@@ -11733,18 +11898,6 @@ function handleFacePhoto(file){
         : "Khung có nhiều hơn một gương mặt. Chỉ để một người trong khung rồi quét lại.";
       setFaceStatus(message, "warn");
       toast(message);
-      return;
-    }
-    if (action.mode === "enroll"){
-      staff.faceStatus = result.supported ? "enrolled" : "pending";
-      staff.faceAt = new Date().toISOString();
-      renderStaff(); renderKpi();
-      if (typeof dgAutoSync === "function") dgAutoSync();
-      setFaceStatus(result.supported
-        ? "Đã quét mẫu gương mặt cho " + staff.name + ". Ảnh không lưu lên Drive; lượt chấm công vẫn chờ quản lý xác nhận đúng người."
-        : "Đã chụp mẫu gương mặt cho " + staff.name + ", nhưng trình duyệt này chưa kiểm tra được gương mặt. Trạng thái: chờ xác thực.",
-        result.supported ? "ok" : "warn");
-      toast("Đã ghi trạng thái gương mặt của " + staff.name);
       return;
     }
     var error = validateAttendance(action.staffId, action.date, action.units);
@@ -11877,6 +12030,25 @@ function handleAdminFace(file){
   if (st) st.textContent = "Đang nhận dạng gương mặt…";
   checkRegisterFace(file, function(result){
     pendingStaffFace = result.ok ? result : null;
+    if (result.ok && result.avatar){
+      /* Quét đăng ký gắn avatar ngay: hiện tại chỗ; đang sửa hồ sơ
+         nhân viên nào thì gắn thẳng vào avatar người đó và đồng bộ,
+         user mới thì avatar chờ sẵn, khai báo xong vào hồ sơ luôn. */
+      pendingStaffAvatar = result.avatar;
+      showStaffFaceAvatar(result.avatar);
+      var editing = editingStaffId
+        ? STAFF.filter(function(s){ return s.id === editingStaffId; })[0]
+        : null;
+      if (editing){
+        editing.avatar = result.avatar;
+        editing.avatarPosX = 50; editing.avatarPosY = 50;
+        editing.faceStatus = result.supported ? "enrolled" : "pending";
+        editing.faceAt = result.at || new Date().toISOString();
+        renderStaff(); renderKpi();
+        if (typeof applyAccessUI === "function") applyAccessUI(false);
+        if (typeof dgAutoSync === "function") dgAutoSync();
+      }
+    }
     if (st) st.textContent = result.msg;
     toast(result.msg);
   });
@@ -11887,6 +12059,7 @@ if ($("#staffFaceBtn")) $("#staffFaceBtn").addEventListener("click", function(){
 if ($("#staffAvatarFile")) $("#staffAvatarFile").addEventListener("change", function(){
   readAvatarFile(this.files && this.files[0], function(dataUrl){
     pendingStaffAvatar = dataUrl;
+    showStaffFaceAvatar(dataUrl);
     toast("Đã chọn avatar, bấm lưu hồ sơ để đồng bộ");
   });
 });
@@ -14900,8 +15073,14 @@ function $$(sel, root){
 }
 var lastW = 0;
 function syncRealDevice(){
+  /* Chiều cao khung app = chiều cao màn hình thật của máy đang mở
+     (innerHeight đã trừ thanh địa chỉ / thanh điều hướng của trình
+     duyệt trong app), đo lại mỗi lần đổi cỡ — máy nào khung vừa
+     máy đó, menu dưới không bao giờ lọt khỏi màn hình hay đè nút. */
+  var h = window.innerHeight;
+  if (h) document.documentElement.style.setProperty("--appvh", h + "px");
   var w = window.innerWidth;
-  if (w === lastW) return; /* chỉ đổi khi bề ngang đổi (xoay máy) */
+  if (w === lastW) return; /* cỡ chữ chỉ đổi khi bề ngang đổi (xoay máy) */
   lastW = w;
   $$(".phone").forEach(function(phone){
     phone.classList.toggle("dev-small", w <= 380);
@@ -14915,6 +15094,8 @@ window.addEventListener("resize", syncRealDevice);
 window.addEventListener("orientationchange", function(){
   setTimeout(syncRealDevice, 120);
 });
+if (window.visualViewport)
+  window.visualViewport.addEventListener("resize", syncRealDevice);
 /* WEB LÀ WEB, APP LÀ APP: mở link là vào WEB trang chủ ở mọi cỡ
    máy (điện thoại cũng vậy). Chỉ bấm thẻ App hông phải mới vào
    app; trong app bấm Web ở menu dưới mới ra web. */
