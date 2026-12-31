@@ -2569,7 +2569,7 @@ input.phone-ok{border-color:var(--ok) !important;box-shadow:0 0 0 2px rgba(14,12
 }
 
 /* ===== Gửi sửa: cần gạt Chụp hình / Quét mã vạch, khung dưới đổi theo bên gạt.
-   Chụp + Up hình nằm trong khung (tối đa 5 hình); up chỉ khi khung chưa có hình ===== */
+   Chụp/quét trực tiếp trong khung (tối đa 5 hình), không up hình ===== */
 .send-photo{margin-bottom:13px}
 .send-seg{margin-bottom:10px}
 .send-seg button{min-height:46px;font-size:14px;white-space:nowrap}
@@ -3230,6 +3230,14 @@ body[data-authenticated="true"] #view-tech [data-screen="toi"] .bookcard{margin-
 .face-scan-actions{padding:10px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .face-scan-actions .btn{width:100%}
 .face-scan.fixed{position:fixed;inset:0;max-width:520px;margin:0 auto;z-index:200}
+/* Quét hình trực tiếp (chụp máy / quét mã vạch) như quét khuôn mặt:
+   camera mở ngay trong trang, khung chữ nhật + vạch quét chạy, không up hình. */
+.face-scan.live{position:fixed;inset:0;z-index:210;max-width:none}
+.face-scan.live .face-scan-stage video{transform:none}
+.scan-rect{position:absolute;left:50%;top:46%;width:min(86%,520px);aspect-ratio:4/3;
+  transform:translate(-50%,-50%);border:3px solid #7DD3FC;border-radius:18px;
+  box-shadow:0 0 0 999px rgba(3,20,38,.45);pointer-events:none;overflow:hidden}
+.scan-rect .scanline{display:block;left:0;right:0}
 .access-face-box{display:grid;gap:6px}
 .access-face-box[hidden]{display:none}
 /* Giống VNPT/Viettel: bỏ kiểu coi mô phỏng (chọn cỡ máy, viền máy,
@@ -3467,71 +3475,89 @@ body:has(.sheet.open),body:has(.face-scan.open){overflow:hidden!important}
   .phone .appnav{width:100%}
 }
 
-/* ===== ĐIỆN THOẠI GIẢ LẬP — APP NẰM TRONG KHUNG MÁY, CHẠY THẬT =====
+/* ===== BỎ KHUNG BAO NGOÀI + KHUNG ĐIỆN THOẠI =====
    Web là web (trang chủ + nội bộ quản lý cuộn như trang web).
-   App là app: bấm thẻ App mới vào, app hiện trong khung điện thoại
-   giả lập như VNPT/Viettel trước giờ — viền máy đen bo tròn, đầu
-   xanh cố định trên cùng của khung, menu dưới cố định đáy khung,
-   phần giữa vuốt/lăn chuột trượt lên-xuống TRONG khung máy.
-   Trên điện thoại thật khung máy vừa màn hình thật, vẫn vuốt
-   trong khung; bấm Web ở menu dưới mới ra lại trang web. */
-body.app-open{height:100vh;height:100dvh;overflow:hidden!important;
-  padding-bottom:0}
-#view-client.active,#view-tech.active{display:flex;height:100vh;height:100dvh;
-  overflow:hidden;padding:12px;
-  background:linear-gradient(160deg,#DCEBF7 0%,#B9D4EC 45%,#8FB8DC 100%)}
-#view-client .phone-stage,#view-tech .phone-stage{flex:1 1 auto;min-height:0;
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  padding:0}
-.phone{position:relative;width:min(402px,100%);height:min(860px,100%);
-  min-height:0;max-width:402px;margin:0 auto;padding:0;
-  display:flex;flex-direction:column;overflow:hidden;
-  background:var(--bg);border:10px solid #191919;border-radius:46px;
-  box-shadow:0 30px 70px rgba(6,42,74,.45),0 4px 16px rgba(6,42,74,.35),
-    inset 0 0 0 1.5px rgba(255,255,255,.25);transform:none!important}
-.phone .idhead{position:relative;top:auto;flex:none;z-index:5}
-.phone .idhead .wrap{padding-top:14px}
+   App không còn nằm trong khung máy giả lập: không viền đen,
+   không bo góc máy, không nền bao ngoài, không khóa chiều cao.
+   App tràn hết màn hình thật như VNPT/Viettel — đầu xanh dính
+   trên cùng, menu dưới cố định đáy màn hình, phần giữa vuốt/lăn
+   chuột trượt theo trang. Trên máy tính app giữ bề ngang điện
+   thoại 430px ở giữa, hai bên là nền trang, không khung bao.
+   Bấm thẻ App mới vào app, bấm Web ở menu dưới ra lại web. */
+body.app-open{height:auto;min-height:100dvh;overflow:visible!important;
+  overflow-x:clip!important;padding-bottom:0;background:var(--bg)}
+#view-client.active,#view-tech.active{display:block;height:auto;
+  min-height:100dvh;overflow:visible;padding:0;background:var(--bg)}
+#view-client .phone-stage,#view-tech .phone-stage{display:block;
+  width:100%;height:auto;min-height:0;padding:0}
+.phone{position:relative;width:min(430px,100%);height:auto;
+  min-height:100dvh;max-width:min(430px,100%);margin:0 auto;padding:0;
+  display:block;overflow:visible;background:var(--bg);
+  border:none;border-radius:0;box-shadow:none;transform:none!important}
+.phone .idhead{position:sticky;top:0;z-index:40;flex:none}
+.phone .idhead .wrap{padding-top:max(10px,env(safe-area-inset-top,0px))}
 .phone .home-menu{position:relative;top:auto;flex:none;z-index:4;
   margin:-16px 10px 0}
 .phone.subscreen .home-menu{display:none}
-.phone-body{flex:1 1 auto;min-height:0;height:auto;
-  overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  touch-action:pan-y;scrollbar-width:none;
-  padding:12px 11px 20px}
-.phone-body::-webkit-scrollbar{width:0;height:0;display:none}
-.phone .appnav{position:relative;left:auto;bottom:auto;transform:none;
-  flex:none;width:auto;z-index:5;margin:0;border:none;
+.phone-body{flex:none;min-height:0;height:auto;overflow:visible;
+  touch-action:pan-y;
+  padding:12px 11px calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.phone .appnav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+  width:min(430px,100%);flex:none;z-index:50;margin:0;border:none;
   border-top:1px solid var(--line);border-radius:0;background:#fff;
   box-shadow:0 -6px 18px rgba(0,91,172,.10);
-  padding:6px 8px 12px}
+  padding:6px 8px max(8px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .phone.login-screen .appnav{display:grid}
-/* Chưa đăng nhập nội bộ vẫn hiện menu dưới để luôn có nút Web ra web,
-   không bị nhốt trong khung máy */
+/* Chưa đăng nhập nội bộ vẫn hiện menu dưới để luôn có nút Web ra web */
 body:not([data-authenticated="true"]) #view-tech .appnav{display:grid!important}
-.phone .job-board{top:-12px}
-/* Tấm mở khi đang trong app: nằm gọn trong khung máy giả lập,
-   không bung ra ngoài web, vuốt trong tấm trượt bình thường */
-body.app-open .sheet{padding:18px 14px}
-body.app-open .sheet-card{width:min(378px,100%);
-  max-height:min(830px,calc(100dvh - 36px))}
-body.app-open .tool-sheet{inset:auto;left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  width:min(402px,calc(100vw - 24px));
-  height:min(860px,calc(100dvh - 24px));border-radius:40px;
-  overflow:hidden}
-body.app-open .face-scan.fixed{inset:auto;left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  width:min(402px,calc(100vw - 24px));
-  height:min(860px,calc(100dvh - 24px));max-width:402px;
-  border-radius:40px;overflow:hidden}
-body.app-open .reminder-panel{width:min(378px,calc(100vw - 28px))}
+.phone .job-board{top:var(--headh)}
+/* Tấm mở khi đang trong app: vừa màn hình thật, không bó trong khung máy */
+body.app-open .sheet{padding:12px}
+body.app-open .sheet-card{width:min(416px,100%);max-height:94dvh}
+body.app-open .tool-sheet{inset:auto;left:50%;top:0;
+  transform:translateX(-50%);width:min(430px,100vw);height:100dvh;
+  border-radius:0;overflow:hidden}
+body.app-open .face-scan,body.app-open .face-scan.fixed,
+body.app-open .net-lookup{position:fixed;inset:auto;left:50%;top:0;
+  transform:translateX(-50%);width:min(430px,100vw);height:100dvh;
+  max-width:430px;border-radius:0;overflow:hidden}
+body.app-open .map-full{position:fixed;inset:auto;left:50%;top:0;
+  transform:translateX(-50%);width:min(430px,100vw);height:100dvh;z-index:120}
+body.app-open .map-full-back{top:max(12px,env(safe-area-inset-top,0px))}
+body.app-open .reminder-panel{width:min(416px,calc(100vw - 28px))}
 body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media (max-width:430px){
-  #view-client.active,#view-tech.active{padding:6px}
-  .phone{width:100%;max-width:100%;height:100%;
-    border-width:7px;border-radius:38px}
-  .phone .appnav{width:auto}
+  .phone{width:100%;max-width:100%}
+  .phone .appnav{width:100%}
+}
+
+/* ===== MÀN KÉO LÊN XUỐNG ĐƯỢC (chốt cuối) =====
+   Web + app: trang là vùng cuộn duy nhất, vuốt/lăn chuột ở đâu cũng
+   trượt lên/xuống. Chỉ khi tấm chẩn đoán / khung quét đang mở thì
+   trang sau đứng yên, còn trong tấm/khung đó vẫn kéo được. */
+html,body{height:auto!important;min-height:100dvh;
+  overflow-y:visible!important;overflow-x:clip!important;
+  touch-action:pan-y;overscroll-behavior-y:auto;
+  -webkit-overflow-scrolling:touch}
+.view.active,.phone-stage,.device-fit,.screen,.screen-scroll,
+.phone,.phone-body{height:auto!important;min-height:0;
+  overflow:visible!important;touch-action:pan-y}
+.phone{min-height:100dvh}
+img{-webkit-user-drag:none}
+.sheet{overflow-y:auto;touch-action:pan-y;
+  -webkit-overflow-scrolling:touch}
+.sheet-card{max-height:calc(100dvh - 24px)}
+.diag-scroll,.tool-sheet-body,.pick-sheet,.reminder-list{
+  overflow-y:auto!important;touch-action:pan-y;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body:has(.sheet.open),body:has(.face-scan.open){
+  overflow:hidden!important;overflow-x:clip!important}
+.face-scan.live,body.app-open .face-scan.live{
+  position:fixed;inset:0;left:0;top:0;transform:none;
+  width:100%;height:100dvh;max-width:none;z-index:210}
+@media (min-width:768px){
+  .face-scan.live{width:min(640px,100vw);left:50%;
+    transform:translateX(-50%)}
 }
 </style>
 </head>
@@ -3803,15 +3829,13 @@ body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(
               <div class="send-frame" id="clientUpload" role="button" tabindex="0" aria-label="Chụp hình máy">
                 <div class="send-empty" id="clientPhotoEmpty">
                   <span class="se-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3" stroke="#005BAC" stroke-width="1.9"/><circle cx="12" cy="13.5" r="3.4" stroke="#0284C7" stroke-width="1.9"/><path d="M8.5 7 10 4h4l1.5 3" stroke="#005BAC" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
-                  <b>Chụp hình máy</b>
+                  <b>Bấm mở camera chụp hình máy trực tiếp</b>
                 </div>
                 <div class="send-thumbs" id="clientPhotoThumbs"></div>
               </div>
               <div class="send-foot">
                 <span class="info" id="clientPhotoInfo">Chưa có hình · tối đa 5 hình</span>
               </div>
-              <input id="clientPhoto" type="file" accept="image/*" capture="environment" class="cam-input" tabindex="-1" aria-hidden="true">
-              <input id="clientUploadFile" type="file" accept="image/*" multiple class="cam-input" tabindex="-1" aria-hidden="true">
             </div>
 
             <div class="send-pane" id="clientScanPane" hidden>
@@ -3819,7 +3843,7 @@ body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(
                 <div class="scanline" aria-hidden="true"></div>
                 <div class="send-empty">
                   <span class="se-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 8v8M10.5 8v8M14 8v8M17 8v8" stroke="#005BAC" stroke-width="1.9" stroke-linecap="round"/></svg></span>
-                  <b>Quét mã vạch tem máy</b>
+                  <b>Bấm mở camera quét mã vạch trực tiếp</b>
                 </div>
               </div>
               <p class="scan-result" id="clientScanResult" aria-live="polite"></p>
@@ -3827,7 +3851,6 @@ body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(
                 <input id="clientScanCode" type="text" placeholder="Mã trên tem máy, ví dụ ML-DAIKIN-12000" autocomplete="off" aria-label="Mã trên tem máy">
                 <button type="button" id="clientScanApply">Tra mã</button>
               </div>
-                <input id="clientScanPhoto" type="file" accept="image/*" capture="environment" class="cam-input" tabindex="-1" aria-hidden="true">
             </div>
           </div>
           <div class="stack">
@@ -4096,7 +4119,6 @@ body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(
                 <button class="btn ghost" type="button" id="techManualAttendanceBtn">Chấm công tay</button>
               </div>
               <p class="face-status" id="techFaceStatus" role="status" aria-live="polite"></p>
-              <input id="facePhoto" type="file" accept="image/*" capture="user" class="cam-input" tabindex="-1" aria-hidden="true">
             </div>
             <div class="attendance-summary" id="techAttendanceSummary"></div>
             <div id="workdayGrid"></div>
@@ -4438,7 +4460,6 @@ body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(
               <label>Đăng ký gương mặt user</label>
               
               <p class="hint" id="staffFaceStatus" role="status" aria-live="polite">Khai báo user trên web; đăng ký gương mặt và chấm công trong app nhân viên.</p>
-              <input id="staffFacePhoto" type="file" accept="image/*" capture="user" class="cam-input" tabindex="-1" aria-hidden="true">
             </div>
             <div class="field">
               <label for="staffWage">Lương tháng khai báo (đ)</label>
@@ -4622,7 +4643,7 @@ body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(
               <li><b>Lưới công việc</b> (Lịch hẹn · Giao việc · Ca sửa): hàng trên là việc <b>chưa giao</b>, dưới là từng <b>Nhân viên 1–5</b>. Mỗi ô ghi tên công việc, khách hàng, nội dung, giờ bắt đầu, giờ kết thúc và <b>còn lại nhảy từng giây</b>: còn giờ màu xanh dương, còn ≤30 phút <b>vàng</b>, lố giờ <b>đỏ</b> nhấp nháy, chưa xong chưa xanh — nút trong ô ghi <b>Chưa xong</b> và đổi màu theo giờ (sắp hết giờ nút vàng, chip ở trên cũng vàng; lố giờ nút đỏ), bấm khi làm xong nút chuyển <b>✓ Đã xong</b> màu xanh (đúng giờ/trễ ghi rõ). Các ô trong lưới cao bằng nhau, thẳng hàng; Công việc và Lịch công trong tuần dùng chung một dạng lưới này. Ô <b>Chưa có lịch hẹn</b> chạm vào là mở khung lưới việc chưa giao, chạm <b>Chọn</b> là bê nguyên khách/nội dung/vị trí qua, bắt đầu tự lấy giờ hiện tại, định lượng tự gợi ý (30 phút → nửa ngày/cả ngày/9 giờ) sửa được trước khi chọn. Nhân viên đang kín thì bấm <b>+ Chọn thêm việc · xếp hàng</b>: chương trình tự xếp sau việc cuối, cách <b>1 giờ</b> nếu gần, <b>2 giờ</b> nếu xa.</li>
               <li><b>Gọi khách</b>: gọi thẳng số khách. <b>Zalo khách</b>: mở Zalo của khách. <b>Chép SĐT</b>: sao chép số điện thoại.</li>
               <li><b>Xem chẩn đoán</b>: mở tấm chẩn đoán của đúng loại máy. <b>Nhận ca này</b>: đổi trạng thái sang Đang làm. <b>Nghiệm thu xong</b>: đóng ca; nhân viên nào xong hết việc, đầu cột của người đó hiện <b>Hết việc ✓</b>.</li>
-              <li><b>Ảnh TRƯỚC</b>: chụp khi tới nhà. <b>Ảnh SAU</b>: chụp khi bàn giao. Chưa có ảnh thì bấm vào khung mở màn hình chụp trước; không chụp, đã có hình trong máy thì bấm thêm một lần nữa là vào lấy hình có sẵn. Khung chụp hình/quét mã ở màn Gửi sửa của khách cũng bấm như vậy. Chuyển khách khác rồi quay lại, ảnh đã chụp trong phiên vẫn còn.</li>
+              <li><b>Chụp máy / Quét mã vạch</b> ở web, app khách và Công cụ: bấm vào là mở camera quét hình trực tiếp ngay trong trang như quét khuôn mặt, đưa máy/mã vạch vào khung là quét luôn — không up hình, không lấy hình có sẵn. <b>Ảnh TRƯỚC</b>: chụp khi tới nhà. <b>Ảnh SAU</b>: chụp khi bàn giao; bấm khung chụp trực tiếp, bấm thêm lần nữa mới lấy hình có sẵn trong máy. Chuyển khách khác rồi quay lại, ảnh đã chụp trong phiên vẫn còn.</li>
               <li><b>Đã thanh toán / Chưa thanh toán / Khách hẹn</b>: chọn đúng trạng thái tiền của phiếu.</li>
             </ul>
 
@@ -4851,18 +4872,18 @@ body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(
       <div class="viewfinder" id="viewfinder">
         <div class="scanline" aria-hidden="true"></div>
         <img id="diagPhotoPreview" alt="Ảnh máy vừa chụp">
-        <p class="vf-txt" id="vfText">Chụp máy</p>
+        <p class="vf-txt" id="vfText">Bấm vào đây mở camera chụp máy trực tiếp</p>
       </div>
-      <button class="btn primary wide" type="button" id="diagPhotoBtn">Chụp ảnh máy</button>
-      <input id="diagPhoto" type="file" accept="image/*" capture="environment" class="cam-input" tabindex="-1" aria-hidden="true">
+      <button class="btn primary wide" type="button" id="diagPhotoBtn">Mở camera chụp máy</button>
       <p class="hint center">Chưa có ảnh thật? <button type="button" id="diagDemoPhoto" style="border:none;background:none;color:var(--blue);font-weight:700;padding:6px;min-height:40px">Xem kết quả mẫu</button></p>
     </div>
 
     <div id="diagScanPane" style="display:none">
-      <div class="viewfinder" id="scanFinder">
+      <div class="viewfinder" id="scanFinder" role="button" tabindex="0" aria-label="Mở camera quét mã vạch tem máy trực tiếp" style="cursor:pointer">
         <div class="scanline" aria-hidden="true"></div>
-        <p class="vf-txt">Quét mã tem máy</p>
+        <p class="vf-txt">Bấm vào đây mở camera quét mã vạch trực tiếp</p>
       </div>
+      <button class="btn primary wide" type="button" id="scanLiveBtn" style="margin-bottom:14px">Mở camera quét mã vạch</button>
       <div class="field">
         <label for="scanCode"><svg class="h-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 8v8M10.5 8v8M14 8v8M17 8v8"/></svg>Mã trên tem máy</label>
         <input id="scanCode" type="text" placeholder="Ví dụ: ML-DAIKIN-12000" autocomplete="off">
@@ -4872,7 +4893,7 @@ body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(
         <button type="button" data-code="MG-LG-9KG">MG-LG-9KG</button>
         <button type="button" data-code="TL-TOSHIBA-312">TL-TOSHIBA-312</button>
       </div>
-      <button class="btn primary wide" type="button" id="scanConfirm" style="margin-top:14px">Tra mã này</button>
+      <button class="btn ghost wide" type="button" id="scanConfirm" style="margin-top:14px">Tra mã này</button>
     </div>
 
     <div class="diag" id="diagResult" aria-live="polite"></div>
@@ -4931,19 +4952,142 @@ function toast(msg){
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
 }
 
-/* ---------- Camera máy chụp luôn: bấm vào ảnh/nút chụp là mở thẳng camera
-   của điện thoại chụp ngay, không lấy ảnh trong thư viện, không qua camera
-   trong trang (khung app không cấp quyền nên nút chụp trong trang không ăn).
-   Ảnh chụp xong, sự kiện change của input tự đưa ảnh vào xử lý. */
-function openCamera(title, onCapture, input){
-  if (!input) return;
-  if (!input.dataset.camGuard){
-    input.dataset.camGuard = "1";
-    /* Click mở camera không được nổi lên khung chứa (sẽ mở lại lần nữa) */
-    input.addEventListener("click", function(e){ e.stopPropagation(); });
+/* ---------- Quét hình trực tiếp như quét khuôn mặt: bấm Chụp máy /
+   Quét mã vạch là mở camera ngay trong trang (web hay app cũng vậy),
+   đưa máy / mã vạch vào khung là quét luôn. Tuyệt đối không up hình,
+   không mở thư viện ảnh. Camera bị chặn thì báo cho phép camera rồi
+   quét lại ngay trong khung quét. */
+var liveScanStream = null, liveScanTimer = null, liveScanOpts = null;
+function closeLiveScan(){
+  if (liveScanTimer){ clearInterval(liveScanTimer); liveScanTimer = null; }
+  if (liveScanStream){
+    liveScanStream.getTracks().forEach(function(track){ track.stop(); });
+    liveScanStream = null;
   }
-  input.value = "";
-  input.click();
+  var box = $("#liveScan");
+  if (box) box.classList.remove("open");
+  var video = $("#liveScanVideo");
+  if (video) video.srcObject = null;
+}
+function snapshotLiveScan(done){
+  var video = $("#liveScanVideo");
+  if (!video || !video.videoWidth){ done(null); return; }
+  var canvas = document.createElement("canvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video, 0, 0);
+  canvas.toBlob(function(blob){
+    done(blob ? new File([blob], "quet-truc-tiep.jpg", { type:"image/jpeg" }) : null);
+  }, "image/jpeg", 0.88);
+}
+function startLiveCamera(){
+  var box = $("#liveScan"), note = $("#liveScanNote"), shot = $("#liveScanShot");
+  if (!box || !liveScanOpts) return;
+  shot.dataset.retry = "";
+  shot.textContent = liveScanOpts.mode === "barcode" ? "Chụp tem máy" : "Chụp hình máy";
+  note.textContent = "Đang mở camera…";
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    note.textContent = "Máy/trình duyệt này chưa mở được camera — mở trang bằng Chrome/Safari, cho phép camera rồi bấm Mở camera quét lại giúp em.";
+    shot.dataset.retry = "1";
+    shot.textContent = "Mở camera quét lại";
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    video:{ facingMode:{ ideal:"environment" },
+      width:{ ideal:1920 }, height:{ ideal:1080 } },
+    audio:false
+  }).then(function(stream){
+    if (!box.classList.contains("open")){
+      stream.getTracks().forEach(function(track){ track.stop(); });
+      return;
+    }
+    liveScanStream = stream;
+    var video = $("#liveScanVideo");
+    video.srcObject = stream;
+    if (liveScanOpts.mode !== "barcode"){
+      note.textContent = "Đưa máy vào khung rồi bấm Chụp hình máy.";
+      return;
+    }
+    if (!window.BarcodeDetector){
+      note.textContent = "Đưa mã vạch / QR trên tem máy vào khung rồi bấm Chụp tem máy để đọc mã.";
+      return;
+    }
+    note.textContent = "Đưa mã vạch / QR trên tem máy vào khung, máy tự đọc mã.";
+    var detector = null;
+    try { detector = new BarcodeDetector(); } catch(e){ detector = null; }
+    if (!detector) return;
+    var reading = false, done = false;
+    liveScanTimer = setInterval(function(){
+      if (reading || done || !video.videoWidth) return;
+      reading = true;
+      detector.detect(video).then(function(codes){
+        reading = false;
+        if (done || !codes || !codes.length || !codes[0].rawValue) return;
+        done = true;
+        var code = codes[0].rawValue, opts = liveScanOpts;
+        snapshotLiveScan(function(file){
+          closeLiveScan();
+          if (opts && opts.onCode) opts.onCode(code, file);
+        });
+      }).catch(function(){ reading = false; });
+    }, 350);
+  }).catch(function(){
+    note.textContent = "Chưa mở được camera — cho phép camera cho trang này rồi bấm Mở camera quét lại giúp em.";
+    shot.dataset.retry = "1";
+    shot.textContent = "Mở camera quét lại";
+  });
+}
+function openLiveScan(opts){
+  liveScanOpts = opts || {};
+  liveScanOpts.mode = liveScanOpts.mode === "barcode" ? "barcode" : "photo";
+  var box = $("#liveScan");
+  if (!box){
+    box = document.createElement("div");
+    box.className = "face-scan live";
+    box.id = "liveScan";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "liveScanTitle");
+    box.innerHTML = '<div class="face-scan-head"><b id="liveScanTitle">Quét trực tiếp</b>' +
+      '<button type="button" id="liveScanClose">Đóng</button></div>' +
+      '<div class="face-scan-stage"><video id="liveScanVideo" autoplay playsinline muted></video>' +
+      '<div class="scan-rect" aria-hidden="true"><div class="scanline"></div></div></div>' +
+      '<p class="face-scan-note" id="liveScanNote" role="status" aria-live="polite"></p>' +
+      '<div class="face-scan-actions"><button class="btn primary" type="button" ' +
+      'id="liveScanShot">Chụp hình máy</button></div>';
+    document.body.appendChild(box);
+    $("#liveScanClose").addEventListener("click", closeLiveScan);
+    $("#liveScanShot").addEventListener("click", function(){
+      if (this.dataset.retry){ startLiveCamera(); return; }
+      var video = $("#liveScanVideo");
+      if (!video || !video.videoWidth){
+        $("#liveScanNote").textContent = "Camera đang mở, chờ một chút rồi chụp giúp em.";
+        return;
+      }
+      var opts = liveScanOpts;
+      snapshotLiveScan(function(file){
+        closeLiveScan();
+        if (!file){ toast("Không chụp được hình, quét lại giúp em"); return; }
+        if (opts && opts.onPhoto) opts.onPhoto(file);
+      });
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.key === "Escape" && box.classList.contains("open")) closeLiveScan();
+    });
+  }
+  $("#liveScanTitle").textContent = liveScanOpts.title ||
+    (liveScanOpts.mode === "barcode" ? "Quét mã vạch tem máy" : "Chụp máy");
+  box.classList.add("open");
+  startLiveCamera();
+}
+/* Nút chụp còn lại (ảnh TRƯỚC/SAU ca sửa) cũng chụp trực tiếp trong trang */
+function openCamera(title, onCapture, input){
+  openLiveScan({
+    title:title || "Chụp hình",
+    mode:/quét/i.test(title || "") ? "barcode" : "photo",
+    onPhoto:function(file){ if (onCapture) onCapture(file); },
+    onCode:function(code, file){ if (onCapture && file) onCapture(file); }
+  });
 }
 
 /* ---------- Chuyển luồng ---------- */
@@ -5098,7 +5242,7 @@ document.addEventListener("click", function(e){
   var c = e.target.closest ? e.target.closest("[data-copy]") : null;
   if (c) copyPhone(c.dataset.copy);
   var d = e.target.closest ? e.target.closest("[data-diag]") : null;
-  if (d) openDiag(d.dataset.diag);
+  if (d) openDiag(d.dataset.diag, null, true);
 });
 function copyPhone(num){
   function done(){ toast("Đã chép số " + num); }
@@ -5589,7 +5733,7 @@ DEVICES.forEach(function(d){
 });
 renderDiagExpand(null);
 
-function openDiag(mode, deviceId){
+function openDiag(mode, deviceId, scanNow){
   diagState.mode = mode || "photo";
   if (deviceId) diagState.deviceId = deviceId;
   var active = $(".view.active");
@@ -5604,6 +5748,9 @@ function openDiag(mode, deviceId){
   $("#diagScroll").scrollTop = 0;
   setDiagMode(diagState.mode);
   if (deviceId) renderDiag(deviceId, "photo", null, { scroll:false });
+  /* Bấm Chụp máy / Quét mã là mở camera quét trực tiếp luôn,
+     như quét khuôn mặt — không up hình. */
+  if (scanNow) startDiagLiveScan(diagState.mode);
 }
 function closeDiag(){
   var s = $("#diagSheet");
@@ -5619,7 +5766,7 @@ function setDiagMode(mode){
   $("#diagScanPane").style.display = mode === "scan" ? "block" : "none";
 }
 $("#segPhoto").addEventListener("click", function(){ setDiagMode("photo"); });
-$("#segScan").addEventListener("click", function(){ setDiagMode("scan"); $("#scanCode").focus(); });
+$("#segScan").addEventListener("click", function(){ setDiagMode("scan"); });
 (function(){
   var seg = $("#diagSeg"), thumb = seg.querySelector(".seg-thumb");
   var drag = null, suppressClickUntil = 0;
@@ -5684,14 +5831,37 @@ function handleDiagPhoto(file){
     renderDiag(diagState.deviceId || (clientState.device && clientState.device.id) || "may-lanh", "photo");
   });
 }
-$("#diagPhoto").addEventListener("change", function(){
-  handleDiagPhoto(this.files && this.files[0]);
-});
 function openDiagCamera(){
-  openCamera("Chụp máy", handleDiagPhoto, $("#diagPhoto"));
+  openLiveScan({ title:"Chụp máy", mode:"photo", onPhoto:handleDiagPhoto });
+}
+function openDiagScanCamera(){
+  openLiveScan({
+    title:"Quét mã vạch tem máy", mode:"barcode",
+    onCode:function(code){
+      $("#scanCode").value = String(code || "").trim().toUpperCase();
+      $("#scanConfirm").click();
+    },
+    onPhoto:function(file){
+      tryReadBarcode(file, function(code){
+        if (code){
+          $("#scanCode").value = String(code).trim().toUpperCase();
+          $("#scanConfirm").click();
+        } else toast("Chưa đọc được mã vạch — đưa tem máy gần camera, rõ nét rồi quét lại giúp em");
+      });
+    }
+  });
+}
+function startDiagLiveScan(mode){
+  if (mode === "scan") openDiagScanCamera();
+  else openDiagCamera();
 }
 $("#diagPhotoBtn").addEventListener("click", openDiagCamera);
 $("#viewfinder").addEventListener("click", openDiagCamera);
+$("#scanLiveBtn").addEventListener("click", openDiagScanCamera);
+$("#scanFinder").addEventListener("click", openDiagScanCamera);
+$("#scanFinder").addEventListener("keydown", function(e){
+  if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openDiagScanCamera(); }
+});
 $("#diagDemoPhoto").addEventListener("click", function(){
   $("#diagResult").classList.remove("show");
   scanning($("#viewfinder"), function(){
@@ -5934,8 +6104,6 @@ var CLIENT_PHOTO_MAX = 5;
 /* Bấm khung hình: lần đầu mở màn hình chụp (camera), không chụp /
    đã có hình trong máy thì bấm thêm một lần nữa là vào lấy hình có
    sẵn trong máy. Chụp/lấy được hình rồi thì lần bấm sau lại chụp. */
-var clientFrameNext = "camera";
-var scanFrameNext = "camera";
 var chipGrid = $("#clientMiniDevices");
 DEVICES.forEach(function(d){
   var b = document.createElement("button");
@@ -6022,9 +6190,8 @@ function compressPhoto(file, imgEl, infoEl, done){
   img.src = url;
 }
 /* Gửi sửa — cần gạt Chụp hình / Quét mã vạch: gạt bên nào khung dưới hiện
-   bên đó. Up hình có điều kiện: khung trên chưa có hình (chụp không được)
-   mới cho up; khung đã có hình rồi thì bấm Up hình chỉ báo "Bạn đã có
-   hình rồi", không mở chọn hình. Tối đa 5 hình (chụp + up + tem mã). */
+   bên đó. Bấm khung là mở camera quét/chụp trực tiếp như quét khuôn mặt,
+   không up hình, không lấy hình có sẵn. Tối đa 5 hình. */
 function setClientPhotoMode(mode){
   clientState.photoMode = mode;
   $("#clientPhotoSeg").dataset.active = mode;
@@ -6151,29 +6318,17 @@ function addClientPhotos(files){
   });
   if (list.length > room)
     toast("Tối đa 5 hình — em chỉ nhận thêm " + room + " hình");
-  if (added > 0){ clientFrameNext = "camera"; scanFrameNext = "camera"; }
   syncClientPhotos();
   return added;
 }
 function openClientCamera(){
   if (clientState.photos.length >= CLIENT_PHOTO_MAX){
-    clientFrameNext = "camera";
     toast("Đã đủ 5 hình rồi — xóa bớt 1 hình mới chụp thêm được"); return;
   }
-  /* Mở camera rồi: không chụp thì bấm khung thêm lần nữa để lấy
-     hình có sẵn trong máy */
-  clientFrameNext = "gallery";
-  openCamera("Chụp hình máy", null, $("#clientPhoto"));
+  openLiveScan({ title:"Chụp hình máy", mode:"photo",
+    onPhoto:function(file){ addClientPhotos([file]); } });
 }
-function tapClientPhotoFrame(){
-  if (clientFrameNext === "gallery") openClientUpload();
-  else openClientCamera();
-}
-$("#clientPhoto").addEventListener("change", function(){
-  addClientPhotos(this.files);
-  this.value = "";
-});
-$("#clientPhoto").addEventListener("click", function(e){ e.stopPropagation(); });
+function tapClientPhotoFrame(){ openClientCamera(); }
 $("#clientUpload").addEventListener("click", function(e){
   if (e.target.closest && e.target.closest("[data-rm-photo]")) return;
   tapClientPhotoFrame();
@@ -6182,31 +6337,9 @@ $("#clientUpload").addEventListener("keydown", function(e){
   if (e.target !== this) return;
   if (e.key === "Enter" || e.key === " "){ e.preventDefault(); tapClientPhotoFrame(); }
 });
-/* Nút Up hình nằm trong khung, có điều kiện: khung trên chưa có hình
-   (chụp không được) mới cho up hình có sẵn, chọn nhiều hình một lần,
-   tối đa 5. Khung đã có hình rồi thì không cho up, bấm vào báo
-   "Bạn đã có hình rồi". */
-function openClientUpload(){
-  /* Lấy hình trong máy xong (hoặc không lấy) thì lần bấm khung sau
-     lại mở camera chụp */
-  clientFrameNext = "camera";
-  scanFrameNext = "camera";
-  if (clientState.photos.length > 0){
-    toast("Bạn đã có hình rồi"); return;
-  }
-  var input = $("#clientUploadFile");
-  input.value = "";
-  input.click();
-}
-$("#clientUploadFile").addEventListener("change", function(){
-  var files = Array.prototype.slice.call(this.files || []);
-  this.value = "";
-  if (clientState.photoMode === "scan" && files.length) handleClientScanFiles(files);
-  else addClientPhotos(files);
-});
-
-/* Quét mã vạch: bấm khung mở camera chụp tem máy, máy nào đọc được mã thì
-   tự điền; đọc không được thì giữ hình tem + gõ mã ở ô dưới khung */
+/* Quét mã vạch trực tiếp: bấm khung mở camera trong trang như quét
+   khuôn mặt, đưa mã vạch vào khung máy tự đọc và điền; chưa đọc được
+   thì chụp tem máy để đọc, hoặc gõ mã ở ô dưới khung. Không up hình. */
 function applyClientCode(raw, fromScan){
   var code = String(raw || "").trim().toUpperCase();
   clientState.code = code;
@@ -6239,25 +6372,20 @@ function handleClientScanFiles(files){
   addClientPhotos(files);
   tryReadBarcode(first, function(code){
     if (code) applyClientCode(code, true);
-    else toast("Chưa đọc được mã trong hình — gõ mã trên tem vào ô dưới khung giúp em");
+    else toast("Chưa đọc được mã vạch — đưa tem máy gần camera, rõ nét rồi quét lại, hoặc gõ mã ở ô dưới khung giúp em");
   });
 }
 function openClientScanCamera(){
-  /* Mở camera quét rồi: không quét thì bấm khung thêm lần nữa để
-     lấy hình tem máy có sẵn trong máy */
-  scanFrameNext = "gallery";
-  openCamera("Quét mã vạch tem máy", null, $("#clientScanPhoto"));
+  openLiveScan({
+    title:"Quét mã vạch tem máy", mode:"barcode",
+    onCode:function(code, file){
+      if (file) addClientPhotos([file]);
+      applyClientCode(code, true);
+    },
+    onPhoto:function(file){ handleClientScanFiles([file]); }
+  });
 }
-function tapClientScanFrame(){
-  if (scanFrameNext === "gallery") openClientUpload();
-  else openClientScanCamera();
-}
-$("#clientScanPhoto").addEventListener("change", function(){
-  var files = Array.prototype.slice.call(this.files || []);
-  this.value = "";
-  handleClientScanFiles(files);
-});
-$("#clientScanPhoto").addEventListener("click", function(e){ e.stopPropagation(); });
+function tapClientScanFrame(){ openClientScanCamera(); }
 $("#clientScanFrame").addEventListener("click", tapClientScanFrame);
 $("#clientScanFrame").addEventListener("keydown", function(e){
   if (e.target !== this) return;
@@ -6295,7 +6423,7 @@ $("#clientNext2").addEventListener("click", function(){
   $("#sumCode").textContent = clientState.code || "Chưa có";
   if (typeof setBookTopicByDevice === "function") setBookTopicByDevice(clientState.device.id);
   var detail = [faultTxt,
-    clientState.photos.length ? ("Đã chụp/up " + clientState.photos.length + " hình máy") : "",
+    clientState.photos.length ? ("Đã chụp " + clientState.photos.length + " hình máy") : "",
     clientState.code ? ("Mã tem máy " + clientState.code) : ""
   ].filter(Boolean).join(" · ");
   var box = $("#bookContent");
@@ -6329,12 +6457,7 @@ $("#clientRestart").addEventListener("click", function(){
   clientState.device = null;
   clientState.photos.forEach(function(p){ if (p.url) URL.revokeObjectURL(p.url); });
   clientState.photos = [];
-  clientFrameNext = "camera";
-  scanFrameNext = "camera";
   clientState.code = "";
-  $("#clientPhoto").value = "";
-  $("#clientUploadFile").value = "";
-  $("#clientScanPhoto").value = "";
   $("#clientScanCode").value = "";
   $("#clientScanResult").classList.remove("show");
   $("#clientScanResult").textContent = "";
@@ -6872,16 +6995,44 @@ function closeFaceScan(){
   if (video) video.srcObject = null;
 }
 /* Quét mặt bằng camera ngay trong khung: vào/ra ca, đăng ký user mới,
-   khai báo nhân sự. Máy không mở được camera trực tiếp thì quay về
-   chụp ảnh gương mặt. Ảnh chỉ kiểm tra trong máy, không lưu. */
-function openFaceScan(purpose, faceInput, onPhoto){
+   khai báo nhân sự, chấm công. Quét trực tiếp, không up hình: camera
+   bị chặn thì ở lại khung quét, cho phép camera rồi quét lại.
+   Ảnh chỉ kiểm tra trong máy, không lưu. */
+function startFaceCamera(){
+  var box = $("#faceScan"), note = $("#faceScanNote"), shot = $("#faceScanShot");
+  if (!box) return;
+  shot.dataset.retry = "";
+  shot.textContent = "Chụp xác nhận gương mặt";
+  note.textContent = "Đang mở camera…";
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    note.textContent = "Máy/trình duyệt này chưa mở được camera — mở trang bằng Chrome/Safari, cho phép camera rồi bấm Mở camera quét lại giúp em.";
+    shot.dataset.retry = "1";
+    shot.textContent = "Mở camera quét lại";
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    video:{ facingMode:"user" }, audio:false
+  }).then(function(stream){
+    if (!box.classList.contains("open")){
+      stream.getTracks().forEach(function(track){ track.stop(); });
+      return;
+    }
+    faceScanStream = stream;
+    var video = $("#faceScanVideo");
+    video.srcObject = stream;
+    note.textContent = "Đưa gương mặt vào vòng tròn, nhìn thẳng camera.";
+  }).catch(function(){
+    note.textContent = "Chưa mở được camera — cho phép camera cho trang này rồi bấm Mở camera quét lại giúp em.";
+    shot.dataset.retry = "1";
+    shot.textContent = "Mở camera quét lại";
+  });
+}
+function openFaceScan(purpose, faceInput, onPhoto, titleOverride){
   faceScanPurpose = purpose || "shift";
   faceScanOnPhoto = onPhoto || handleShiftFace;
   var phone = faceScanPurpose === "admin" ? document.body
     : document.querySelector(".view.active .phone") ||
-      document.querySelector(".phone-tech");
-  if (!phone || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
-    return false;
+      document.querySelector(".phone-tech") || document.body;
   var box = $("#faceScan");
   if (!box){
     box = document.createElement("div");
@@ -6904,6 +7055,7 @@ function openFaceScan(purpose, faceInput, onPhoto){
       }
     });
     $("#faceScanShot").addEventListener("click", function(){
+      if (this.dataset.retry){ startFaceCamera(); return; }
       var video = $("#faceScanVideo");
       if (!video || !video.videoWidth){
         $("#faceScanNote").textContent = "Camera đang mở, chờ một chút rồi chụp giúp em.";
@@ -6931,34 +7083,12 @@ function openFaceScan(purpose, faceInput, onPhoto){
   }
   if (box.parentNode !== phone) phone.appendChild(box);
   box.classList.toggle("fixed", faceScanPurpose === "admin");
-  $("#faceScanTitle").textContent = faceScanPurpose === "register"
-    ? "Đăng ký gương mặt"
+  $("#faceScanTitle").textContent = titleOverride ||
+    (faceScanPurpose === "register" ? "Đăng ký gương mặt"
     : faceScanPurpose === "admin" ? "Đăng ký gương mặt user mới"
-    : SHIFT_SIM.mode === "out" ? "Quét mặt ra ca" : "Quét mặt vào ca";
-  $("#faceScanNote").textContent = "Đang mở camera…";
+    : SHIFT_SIM.mode === "out" ? "Quét mặt ra ca" : "Quét mặt vào ca");
   box.classList.add("open");
-  navigator.mediaDevices.getUserMedia({
-    video:{ facingMode:"user" }, audio:false
-  }).then(function(stream){
-    if (!box.classList.contains("open")){
-      stream.getTracks().forEach(function(track){ track.stop(); });
-      return;
-    }
-    faceScanStream = stream;
-    var video = $("#faceScanVideo");
-    video.srcObject = stream;
-    $("#faceScanNote").textContent = "Đưa gương mặt vào vòng tròn, nhìn thẳng camera.";
-  }).catch(function(){
-    closeFaceScan();
-    var input = faceInput ||
-      (faceScanPurpose === "shift" ? $("#shiftFacePhoto") : null);
-    if (input){ input.value = ""; input.click(); }
-    else if (faceScanPurpose === "shift"){
-      SHIFT_SIM.busy = false;
-      setShiftStatus("Chưa mở được camera — cho phép camera rồi bấm lại giúp em.", "warn");
-      renderTechAccess();
-    } else toast("Chưa mở được camera — cho phép camera rồi quét lại giúp em");
-  });
+  startFaceCamera();
   return true;
 }
 /* Số mới: nhận dạng mặt đúng (một gương mặt rõ trong khung) mới
@@ -7002,7 +7132,7 @@ function checkRegisterFace(file, done){
     });
   }
 }
-function startShiftCheckIn(faceInput){
+function startShiftCheckIn(){
   if (SHIFT_SIM.busy) return;
   SHIFT_SIM.mode = SHIFT_SIM.inCa ? "out" : "in";
   SHIFT_SIM.busy = true;
@@ -7011,10 +7141,7 @@ function startShiftCheckIn(faceInput){
   setShiftStatus("Đang mở camera quét mặt để " +
     (SHIFT_SIM.mode === "out" ? "ra ca…" : "vào ca…"));
   renderTechAccess();
-  if (!openFaceScan("shift", faceInput, handleShiftFace)){
-    var input = $("#shiftFacePhoto") || faceInput;
-    if (input){ input.value = ""; input.click(); }
-  }
+  openFaceScan("shift", null, handleShiftFace);
 }
 function handleShiftFace(file){
   if (!file || !SHIFT_SIM.busy) return;
@@ -7700,9 +7827,9 @@ function renderToolArchive(){
   [["#toolPhotoFrame", "photo"], ["#toolScanFrame", "scan"]].forEach(function(pair){
     var fr = $(pair[0]);
     if (!fr) return;
-    fr.addEventListener("click", function(){ openDiag(pair[1]); });
+    fr.addEventListener("click", function(){ openDiag(pair[1], null, true); });
     fr.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openDiag(pair[1]); }
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openDiag(pair[1], null, true); }
     });
   });
   var btn = $("#toolCodeBtn"), input = $("#toolCodeInput");
@@ -7784,8 +7911,6 @@ function mgrMenuHtml(staff){
       '<p class="mgr-shift-status' + (SHIFT_SIM.statusKind ? " " + SHIFT_SIM.statusKind : "") +
         '" id="shiftStatus" role="status" aria-live="polite">' +
         esc(SHIFT_SIM.status === "Chưa vào ca" ? "" : SHIFT_SIM.status) + '</p>' +
-      '<input id="shiftFacePhoto" type="file" accept="image/*" capture="user" ' +
-        'class="cam-input" tabindex="-1" aria-hidden="true">' +
     '</div>' +
     (mgr ? '<nav class="mgr-list" aria-label="Mục quản lý">' + rows + '</nav>' : rows) +
     '</div>';
@@ -7820,23 +7945,8 @@ function renderTechAccess(){
     renderHomeWork();
     var shiftBtn = $("#shiftToggleBtn");
     if (shiftBtn) shiftBtn.addEventListener("click", function(){
-      startShiftCheckIn($("#shiftFacePhoto"));
+      startShiftCheckIn();
     });
-    var shiftFace = $("#shiftFacePhoto");
-    if (shiftFace){
-      shiftFace.addEventListener("change", function(){
-        var file = shiftFace.files && shiftFace.files[0];
-        shiftFace.value = "";
-        handleShiftFace(file);
-      });
-      shiftFace.addEventListener("cancel", function(){
-        if (!SHIFT_SIM.busy || SHIFT_SIM.faceOk) return;
-        SHIFT_SIM.busy = false;
-        setShiftStatus("Chưa xác nhận gương mặt.", "warn");
-        renderTechAccess();
-      });
-      shiftFace.addEventListener("click", function(e){ e.stopPropagation(); });
-    }
     var locBtn = $("#shiftLocBtn");
     if (locBtn) locBtn.addEventListener("click", function(){
       if (SHIFT_SIM.busy) return;
@@ -7875,8 +7985,7 @@ function renderTechAccess(){
         '<button class="btn ghost" type="button" id="accessFaceBtn">Quét gương mặt đăng ký</button>' +
         '<p class="access-face-status" id="accessFaceStatus" role="status" aria-live="polite">' +
         'Số mới quét mặt đúng mới vào được.</p>' +
-        '<input id="accessFacePhoto" type="file" accept="image/*" capture="user" ' +
-        'class="cam-input" tabindex="-1" aria-hidden="true"></div>' +
+        '</div>' +
       '<div class="access-actions">' +
         '<button class="btn primary" type="button" id="accessLoginBtn">' + ic(IC.login) +
         '<span id="accessLoginBtnText">Đăng nhập</span></button>' +
@@ -7920,15 +8029,7 @@ function renderTechAccess(){
     });
   }
   $("#accessFaceBtn").addEventListener("click", function(){
-    if (!openFaceScan("register", $("#accessFacePhoto"), handleRegisterFace)){
-      var input = $("#accessFacePhoto");
-      if (input){ input.value = ""; input.click(); }
-    }
-  });
-  $("#accessFacePhoto").addEventListener("change", function(){
-    var file = this.files && this.files[0];
-    this.value = "";
-    handleRegisterFace(file);
+    openFaceScan("register", null, handleRegisterFace);
   });
   function doAccessLogin(){
     if (!refreshAccessMode()){
@@ -8886,7 +8987,7 @@ function renderJobDetail(animate){
         : "Đã rút " + result.staff.name + " khỏi việc của " + job.customer);
     });
   });
-  detail.querySelector(".diag-job").addEventListener("click", function(){ openDiag("scan", job.diagId); });
+  detail.querySelector(".diag-job").addEventListener("click", function(){ openDiag("scan", job.diagId, true); });
   var acceptBtn = detail.querySelector(".accept-job");
   if (acceptBtn) acceptBtn.addEventListener("click", function(){
     if (!requireAssignedWorker(job, "nhận ca")) return;
@@ -11585,9 +11686,8 @@ function startFaceAction(mode, source){
   setFaceStatus(mode === "enroll"
     ? "Đưa gương mặt của " + staffById(values.staffId).name + " vào khung rồi chụp."
     : "Đưa gương mặt của " + staffById(values.staffId).name + " vào khung để chấm công.");
-  var input = $("#facePhoto");
-  input.value = "";
-  input.click();
+  openFaceScan(source === "web" ? "admin" : "register", null, handleFacePhoto,
+    mode === "enroll" ? "Đăng ký gương mặt" : "Quét gương mặt chấm công");
 }
 function detectFaceInPhoto(file, done){
   var url = URL.createObjectURL(file);
@@ -11707,10 +11807,6 @@ if ($("#manualAttendanceBtn")) $("#manualAttendanceBtn").addEventListener("click
 if ($("#techFaceScanBtn")) $("#techFaceScanBtn").addEventListener("click", function(){ startFaceAction("attendance", "app"); });
 if ($("#techFaceEnrollBtn")) $("#techFaceEnrollBtn").addEventListener("click", function(){ startFaceAction("enroll", "app"); });
 if ($("#techManualAttendanceBtn")) $("#techManualAttendanceBtn").addEventListener("click", function(){ manualAttendance("app"); });
-if ($("#facePhoto")) $("#facePhoto").addEventListener("change", function(){
-  handleFacePhoto(this.files && this.files[0]);
-  this.value = "";
-});
 /* Xin ứng: xác nhận gương mặt trước, đúng một gương mặt mới gửi đề xuất */
 var pendingAdvance = null;
 function submitAdvance(){
@@ -11786,15 +11882,7 @@ function handleAdminFace(file){
   });
 }
 if ($("#staffFaceBtn")) $("#staffFaceBtn").addEventListener("click", function(){
-  if (!openFaceScan("admin", $("#staffFacePhoto"), handleAdminFace)){
-    var input = $("#staffFacePhoto");
-    if (input){ input.value = ""; input.click(); }
-  }
-});
-if ($("#staffFacePhoto")) $("#staffFacePhoto").addEventListener("change", function(){
-  var file = this.files && this.files[0];
-  this.value = "";
-  handleAdminFace(file);
+  openFaceScan("admin", null, handleAdminFace);
 });
 if ($("#staffAvatarFile")) $("#staffAvatarFile").addEventListener("change", function(){
   readAvatarFile(this.files && this.files[0], function(dataUrl){
@@ -14287,7 +14375,7 @@ _origClientSend.addEventListener("click", function(){
   var fault = [clientState.fault, $("#clientFault").value.trim()].filter(Boolean).join(" · ");
   if (fault) lines.push("Tình trạng: " + fault);
   if (clientState.photos.length)
-    lines.push("Hình máy: đã chụp/up " + clientState.photos.length + " hình");
+    lines.push("Hình máy: đã chụp " + clientState.photos.length + " hình");
   if (clientState.code) lines.push("Mã tem máy: " + clientState.code);
   var addr = $("#clientAddress").value.trim();
   if (addr) lines.push("Địa chỉ: " + addr);
