@@ -350,6 +350,7 @@ button.dg-go{background:none;border:0;font:inherit;text-align:left;min-height:32
 .dg-form .field{margin-top:13px}
 .dg-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
 .dg-actions .btn{min-height:52px}
+.dg-actions #dgCheck,.dg-actions #dgOpen{min-height:44px}
 .dg-actions .btn:disabled{opacity:.55;cursor:wait}
 .dg-status{margin:12px 0 0;font-weight:700;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 @media(max-width:560px){
@@ -2655,13 +2656,20 @@ input.phone-ok{border-color:var(--ok) !important;box-shadow:0 0 0 2px rgba(14,12
 .layer-head .sp{flex:1}
 .layer-bell{position:relative;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:12px;min-width:44px;min-height:44px;display:grid;place-items:center}
 .layer-bell .n{position:absolute;top:-7px;right:-7px;background:#E0455A;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:7px;display:grid;place-items:center;padding:0 4px}
-.chrome-tabs{display:flex;align-items:flex-end;gap:0;background:#D7E6F3;padding:8px 8px 0;overflow:hidden}
-.chrome-tab{position:relative;flex:1 1 0;min-width:0;border:0;background:#B9D2E8;color:#33536E;font-weight:700;font-size:13px;padding:10px 6px 11px;border-radius:12px 12px 0 0;margin-left:-8px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
-.chrome-tab:first-child{margin-left:0}
+/* Thẻ uốn lượn kiểu Google Chrome: góc trên bo tròn, chân thẻ cong lõm tràn
+   xuống nền như thẻ Chrome thật; 3 thẻ tách rõ bằng khoảng hở, thẻ đang chọn
+   trắng và cao hơn, nối liền thân trắng bên dưới. Menu nằm trên, bấm chọn dễ. */
+.chrome-tabs{display:flex;align-items:flex-end;gap:24px;background:#D7E6F3;padding:10px 16px 0;overflow:hidden}
+.chrome-tab{--tabc:#A9C9E6;position:relative;flex:1 1 0;min-width:0;min-height:46px;border:0;background:var(--tabc);color:#2C4E6E;font-weight:700;font-size:13.5px;padding:11px 10px 12px;border-radius:12px 12px 0 0;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.chrome-tab::before,.chrome-tab::after{content:"";position:absolute;bottom:0;width:10px;height:10px;pointer-events:none}
+.chrome-tab::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 9.4px,var(--tabc) 10px)}
+.chrome-tab::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 9.4px,var(--tabc) 10px)}
 .chrome-tab svg{flex:none}
-.chrome-tab .dot{background:#E0455A;color:#fff;border-radius:6px;font-size:10.5px;font-weight:800;padding:0 5px;line-height:17px}
-.chrome-tab.on{background:#fff;color:#005BAC;z-index:2;box-shadow:0 -3px 10px rgba(0,74,140,.16);padding-top:12px}
-.chrome-tab:not(.on):hover{background:#CBDFEF}
+.chrome-tab .tab-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chrome-tab .dot{background:#E0455A;color:#fff;border-radius:6px;font-size:10.5px;font-weight:800;padding:0 5px;line-height:17px;flex:none}
+.chrome-tab.on{--tabc:#fff;color:#005BAC;z-index:2;min-height:50px;box-shadow:0 -3px 9px -3px rgba(0,74,140,.28)}
+.chrome-tab:not(.on):hover{--tabc:#BCD6EF}
+.chrome-tab:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .layer-body{background:#fff;border:1.5px solid var(--line);border-top:0;border-radius:0 0 16px 16px;padding:13px;box-shadow:var(--shadow)}
 .layer-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:11px}
 .layer-counts div{background:var(--ice);border:1.5px solid var(--line);border-radius:12px;text-align:center;padding:8px 4px}
@@ -2687,7 +2695,16 @@ table.xl .sub{color:var(--muted);font-size:11px;font-weight:600}
 .mini-btn{border:1.5px solid var(--blue);background:#fff;color:var(--blue);font-weight:800;font-size:12px;border-radius:9px;min-height:38px;padding:6px 10px;display:inline-flex;align-items:center;gap:5px}
 .mini-btn.solid{background:var(--blue);color:#fff}
 tr.pick td{cursor:pointer}tr.picked td{background:#E6F2FB!important}
-@media(max-width:560px){table.xl{font-size:11.5px}table.xl th,table.xl td{padding:7px 5px}.chrome-tab{font-size:12px;gap:4px}.layer-form{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){table.xl{font-size:11.5px}table.xl th,table.xl td{padding:7px 5px}
+.chrome-tabs{gap:18px;padding:8px 10px 0}
+.chrome-tab{flex-direction:column;gap:3px;font-size:11.5px;min-height:54px;padding:9px 4px 10px;border-radius:11px 11px 0 0}
+.chrome-tab.on{min-height:57px}
+.chrome-tab::before,.chrome-tab::after{width:8px;height:8px}
+.chrome-tab::before{left:-8px;background:radial-gradient(circle at 0 0,transparent 7.4px,var(--tabc) 8px)}
+.chrome-tab::after{right:-8px;background:radial-gradient(circle at 100% 0,transparent 7.4px,var(--tabc) 8px)}
+.chrome-tab .dot{position:absolute;top:5px;right:6px}
+.layer-form{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.chrome-tab{font-size:11px}}
 
 
 /* Lưới Excel giữ nguyên hàng/cột cả trên điện thoại, không xếp dọc */
@@ -3349,15 +3366,182 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
 .phone.dev-small .tile{min-height:70px;font-size:11.5px}
 .phone.dev-small .tile .ring{width:min(45px,100%);border-radius:13px}
 .phone.dev-small .tile .ring svg{width:23px;height:23px}
+
+/* ===== CUỘN APP GIỐNG VNPT/VIETTEL ĐÃ CHẠY TRÊN MÁY THẬT =====
+   KHÔNG dựng khung điện thoại mô phỏng, KHÔNG khóa chiều cao,
+   KHÔNG vùng cuộn lồng nhau: trang là vùng cuộn duy nhất, vuốt
+   ở đâu cũng trượt lên/xuống tự nhiên như app nhà mạng.
+   Đầu xanh + menu trên dính (sticky) trên cùng, menu dưới cố
+   định (fixed) ở đáy màn hình thật, phần chi tiết ở giữa cuộn
+   theo trang. Web trang chủ / web nội bộ cuộn như cũ. */
+:root{--devw:min(100vw,430px);--devh:100dvh;--headh:64px}
+html{height:auto;overscroll-behavior:auto;scroll-behavior:auto}
+body{height:auto;min-height:100dvh;display:block;overflow:visible;
+  overflow-x:clip;touch-action:manipulation}
+.view.active{display:block;flex:none;min-height:0;height:auto;
+  overflow:visible}
+.phone-stage{display:block;min-height:0;height:auto;padding:0}
+.device-fit{width:100%!important;height:auto!important;display:block;
+  margin:0 auto}
+.screen{width:100%;height:auto;min-height:0;display:block;
+  overflow:visible;border-radius:0;position:relative}
+.screen-scroll{height:auto;overflow:visible;overscroll-behavior:auto}
+.statusbar,.home-bar,.dev-btn,.scroll-nav,.dev-picker{display:none!important}
+/* Đang trong app: trang vẫn cuộn tự nhiên, tuyệt đối không khóa
+   overflow/chiều cao — khóa là máy thật cứng ngắc, không trượt. */
+body.app-open{height:auto;min-height:100dvh;overflow:visible;
+  overflow-x:clip;overscroll-behavior:auto;padding-bottom:0}
+#view-client.active,#view-tech.active{height:auto;overflow:visible}
+#view-client .phone-stage,#view-tech .phone-stage{height:auto}
+.phone{position:relative;width:min(100%,430px);height:auto;
+  min-height:100dvh;max-width:min(430px,100%);margin:0 auto;padding:0;
+  overflow:visible;display:block;
+  border:none;border-radius:0;background:var(--bg);box-shadow:none;
+  transform:none!important}
+/* Đầu app dính trên cùng, ép sát mí trên, ít xanh */
+.phone .idhead{position:sticky;top:0;z-index:40}
+.phone .idhead .wrap{padding-top:max(10px,env(safe-area-inset-top,0px));
+  padding-bottom:26px}
+.phone.subscreen .idhead .wrap,.phone.gui-screen .idhead .wrap,
+#view-tech .phone .idhead .wrap{padding-bottom:12px}
+/* Menu trên (8 icon máy + Bạn cần gì hỗ trợ) dính ngay dưới đầu app */
+.phone .home-menu{position:sticky;top:calc(var(--headh) - 16px);
+  margin:-16px 10px 0;z-index:30}
+.phone.subscreen .home-menu{display:none}
+/* Sổ xuống phủ phía trước phần chi tiết, không đẩy cứng vùng cuộn */
+.phone .need{position:relative;overflow:visible}
+.phone .need>button{border-radius:var(--r-lg)}
+.phone .need.open .needlist{display:block;position:absolute;left:0;right:0;
+  top:calc(100% + 6px);z-index:35;background:rgba(255,255,255,.96);
+  border:1.5px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:0 18px 40px rgba(0,91,172,.20);overflow:hidden}
+/* Phần chi tiết giữa: KHÔNG tự cuộn riêng — cuộn theo trang,
+   chừa đáy cho menu dưới cố định không che nội dung cuối */
+.phone-body{height:auto;overflow:visible;touch-action:pan-y;
+  padding:12px 11px calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.phone.subscreen .phone-body{padding-top:12px}
+/* Menu dưới cố định đáy màn hình thật, khóa trong bề ngang app */
+.phone .appnav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);
+  width:min(430px,100%);z-index:50;margin:0;border:none;
+  border-top:1px solid var(--line);border-radius:0;background:#fff;
+  box-shadow:0 -6px 18px rgba(0,91,172,.10);
+  padding:6px 8px max(8px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.phone.login-screen .appnav{display:none}
+/* Lưới việc trải hết theo trang, dính ngay dưới đầu app khi cuộn */
+.job-cols,.job-board .job-col-list,.work-board .job-col-list,
+.appt-board .job-col-list,.unassigned-list,.job-board .unassigned-list{
+  max-height:none;overflow:visible;overscroll-behavior:auto}
+.job-board{top:var(--headh)}
+/* Tấm mở trong app: vừa màn hình thật, vuốt trong tấm trượt mượt;
+   tấm đang mở thì trang sau đứng yên, đóng tấm cuộn lại bình thường */
+body:has(.sheet.open),body:has(.face-scan.open){overflow:hidden}
+.sheet-card,.diag-scroll,.tool-sheet-body,.pick-sheet,.reminder-list{
+  touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.sheet.for-phone .sheet-card,.sheet.for-tool .sheet-card{
+  width:min(416px,100%);max-height:94dvh}
+.tool-sheet{width:min(430px,100vw);height:100dvh;border-radius:0}
+.pick-sheet{max-width:min(416px,100%)}
+/* Nhảy tới mục nào cũng nằm trọn dưới đầu app dính trên */
+#view-client [id],#view-tech [id]{scroll-margin-top:calc(var(--headh) + 10px)}
+#view-home [id],#view-admin [id]{scroll-margin-top:14px}
+@media (max-width:767px){
+  .phone-stage{padding:0}
+}
+
+/* ===== HỆ WEB/APP + CUỘN MÁY THẬT (chốt cuối, thắng mọi lớp trên) =====
+   Web: trang web cuộn bình thường. App: màn hình app tràn máy như
+   VNPT/Viettel — đầu xanh dính trên, menu dưới cố định đáy, toàn bộ
+   phần giữa (8 icon, ưu đãi, danh sách) vuốt trượt theo trang. */
+html,body{height:auto!important;min-height:100dvh;overflow:visible!important;
+  overflow-x:clip!important;touch-action:pan-y;overscroll-behavior-y:auto}
+body:has(.sheet.open),body:has(.face-scan.open){overflow:hidden!important}
+.view.active{display:block;height:auto;min-height:0;overflow:visible}
+.phone .home-menu{position:static!important;top:auto}
+.phone .appnav.appnav-6{grid-template-columns:repeat(6,1fr)}
+/* Menu dưới app luôn hiện (kể cả chưa đăng nhập nội bộ) để luôn có
+   nút Web ra web, không bị nhốt trong app. */
+#view-client .appnav,#view-tech .appnav{display:grid!important}
+.phone .appnav button{min-width:0}
+@media (max-width:430px){
+  .phone{width:100%;max-width:100%}
+  .phone .appnav{width:100%}
+}
+
+/* ===== ĐIỆN THOẠI GIẢ LẬP — APP NẰM TRONG KHUNG MÁY, CHẠY THẬT =====
+   Web là web (trang chủ + nội bộ quản lý cuộn như trang web).
+   App là app: bấm thẻ App mới vào, app hiện trong khung điện thoại
+   giả lập như VNPT/Viettel trước giờ — viền máy đen bo tròn, đầu
+   xanh cố định trên cùng của khung, menu dưới cố định đáy khung,
+   phần giữa vuốt/lăn chuột trượt lên-xuống TRONG khung máy.
+   Trên điện thoại thật khung máy vừa màn hình thật, vẫn vuốt
+   trong khung; bấm Web ở menu dưới mới ra lại trang web. */
+body.app-open{height:100vh;height:100dvh;overflow:hidden!important;
+  padding-bottom:0}
+#view-client.active,#view-tech.active{display:flex;height:100vh;height:100dvh;
+  overflow:hidden;padding:12px;
+  background:linear-gradient(160deg,#DCEBF7 0%,#B9D4EC 45%,#8FB8DC 100%)}
+#view-client .phone-stage,#view-tech .phone-stage{flex:1 1 auto;min-height:0;
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  padding:0}
+.phone{position:relative;width:min(402px,100%);height:min(860px,100%);
+  min-height:0;max-width:402px;margin:0 auto;padding:0;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--bg);border:10px solid #191919;border-radius:46px;
+  box-shadow:0 30px 70px rgba(6,42,74,.45),0 4px 16px rgba(6,42,74,.35),
+    inset 0 0 0 1.5px rgba(255,255,255,.25);transform:none!important}
+.phone .idhead{position:relative;top:auto;flex:none;z-index:5}
+.phone .idhead .wrap{padding-top:14px}
+.phone .home-menu{position:relative;top:auto;flex:none;z-index:4;
+  margin:-16px 10px 0}
+.phone.subscreen .home-menu{display:none}
+.phone-body{flex:1 1 auto;min-height:0;height:auto;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  touch-action:pan-y;scrollbar-width:none;
+  padding:12px 11px 20px}
+.phone-body::-webkit-scrollbar{width:0;height:0;display:none}
+.phone .appnav{position:relative;left:auto;bottom:auto;transform:none;
+  flex:none;width:auto;z-index:5;margin:0;border:none;
+  border-top:1px solid var(--line);border-radius:0;background:#fff;
+  box-shadow:0 -6px 18px rgba(0,91,172,.10);
+  padding:6px 8px 12px}
+.phone.login-screen .appnav{display:grid}
+/* Chưa đăng nhập nội bộ vẫn hiện menu dưới để luôn có nút Web ra web,
+   không bị nhốt trong khung máy */
+body:not([data-authenticated="true"]) #view-tech .appnav{display:grid!important}
+.phone .job-board{top:-12px}
+/* Tấm mở khi đang trong app: nằm gọn trong khung máy giả lập,
+   không bung ra ngoài web, vuốt trong tấm trượt bình thường */
+body.app-open .sheet{padding:18px 14px}
+body.app-open .sheet-card{width:min(378px,100%);
+  max-height:min(830px,calc(100dvh - 36px))}
+body.app-open .tool-sheet{inset:auto;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:min(402px,calc(100vw - 24px));
+  height:min(860px,calc(100dvh - 24px));border-radius:40px;
+  overflow:hidden}
+body.app-open .face-scan.fixed{inset:auto;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:min(402px,calc(100vw - 24px));
+  height:min(860px,calc(100dvh - 24px));max-width:402px;
+  border-radius:40px;overflow:hidden}
+body.app-open .reminder-panel{width:min(378px,calc(100vw - 28px))}
+body.app-open .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media (max-width:430px){
+  #view-client.active,#view-tech.active{padding:6px}
+  .phone{width:100%;max-width:100%;height:100%;
+    border-width:7px;border-radius:38px}
+  .phone .appnav{width:auto}
+}
 </style>
 </head>
 <body data-authenticated="false">
 
 <!-- ================= WEB TRANG CHỦ ================= -->
-<main class="view" id="view-home">
+<main class="view active" id="view-home">
   <div class="app-side" id="appSide">
     <button class="app-side-scroll" type="button" data-side-scroll="-1" aria-label="Cuộn lên"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg></button>
-    <button class="app-side-tab" type="button" data-goto="client" aria-label="Vào app khách hàng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>App</span></button>
+    <button class="app-side-tab" type="button" data-goto="client" data-app-entry="1" aria-label="Vào app khách hàng"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>App</span></button>
     <button class="app-side-scroll" type="button" data-side-scroll="1" aria-label="Cuộn xuống"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
   </div>
   <header class="idhead">
@@ -3564,7 +3748,7 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
 </main>
 
 <!-- ================= APP KHÁCH HÀNG ================= -->
-<main class="view active" id="view-client">
+<main class="view" id="view-client">
   <div class="phone-stage">
     <div class="phone">
       <div class="idhead"><div class="wrap"><div class="idhead-top client-head-top"><button class="logo-line" type="button" id="clientBrandBtn" data-appscreen="client:home" aria-label="Về trang chủ app khách hàng"><span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#fff"/></svg></span><span id="clientBrandText">Sửa Điện Gia Dụng</span></button><div class="hello hello-num"><a id="clientHelloNum" href="tel:0949410676" aria-label="Gọi thợ 0949 410 676"><span id="clientHelloNumText">0949 410 676</span></a></div><span class="sp"></span><button class="bell" type="button" data-bell aria-label="Thông báo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 20a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><button class="bell client-logout" type="button" id="clientHeadLogout" aria-label="Đăng xuất" title="Đăng xuất" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button></div><div class="mini-devices" id="clientMiniDevices" role="group" aria-label="Chọn máy đang hỏng"></div></div></div>
@@ -3825,8 +4009,8 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
             </div>
           </div>
         </div>
-        <nav class="appnav" aria-label="Menu app khách hàng"><button type="button" data-appnav="client" data-screen="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 11 8-7 8 7v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20v-9Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.5 21v-6h5v6" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Trang chủ</button><button type="button" data-appnav="client" data-screen="gui" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 16-3.8-6.5L4 12Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M11.7 13.5 20 4" stroke="currentColor" stroke-width="1.9"/></svg>Gửi sửa</button><button type="button" data-appnav="client" data-screen="lichhen" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Lịch hẹn</button><button type="button" data-appnav="client" data-screen="lienhe" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11V3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor"/></svg>Giá &amp; mẹo</button><button type="button" data-appnav="client" data-screen="toi" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.9"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="appnav-role">Khách</span></button></nav>
       </div>
+        <nav class="appnav appnav-6" aria-label="Menu app khách hàng"><button type="button" data-appnav="client" data-screen="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 11 8-7 8 7v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20v-9Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.5 21v-6h5v6" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>Trang chủ</button><button type="button" data-appnav="client" data-screen="gui" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12 20 4l-4.5 16-3.8-6.5L4 12Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M11.7 13.5 20 4" stroke="currentColor" stroke-width="1.9"/></svg>Gửi sửa</button><button type="button" data-appnav="client" data-screen="lichhen" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>Lịch hẹn</button><button type="button" data-appnav="client" data-screen="lienhe" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h8l10 10-8 8L3 11V3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor"/></svg>Giá &amp; mẹo</button><button type="button" data-appnav="client" data-screen="toi" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.6" stroke="currentColor" stroke-width="1.9"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span class="appnav-role">Khách</span></button><button type="button" data-goto="home" aria-label="Ra trang web"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Web</button></nav>
     </div>
   </div>
 </main>
@@ -3898,6 +4082,21 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
             <div class="workday-range">
               <label for="workdayFrom">Từ ngày<input id="workdayFrom" type="date" aria-label="Từ ngày"></label>
               <label for="workdayTo">Đến ngày<input id="workdayTo" type="date" aria-label="Đến ngày"></label>
+            </div>
+            <div class="face-station" id="techFaceStation">
+              <h4>Chấm công quét gương mặt</h4>
+              <p class="lead">Quét gương mặt của chính mình để chấm công hôm nay, quản lý xác nhận trong app.</p>
+              <div class="chips2" id="techFaceUnits" role="group" aria-label="Số công">
+                <button type="button" data-units="1" aria-pressed="true">1 công</button>
+                <button type="button" data-units="0.5" aria-pressed="false">0,5 công</button>
+              </div>
+              <div class="face-actions">
+                <button class="btn primary" type="button" id="techFaceScanBtn">Quét gương mặt chấm công</button>
+                <button class="btn ghost" type="button" id="techFaceEnrollBtn">Đăng ký gương mặt</button>
+                <button class="btn ghost" type="button" id="techManualAttendanceBtn">Chấm công tay</button>
+              </div>
+              <p class="face-status" id="techFaceStatus" role="status" aria-live="polite"></p>
+              <input id="facePhoto" type="file" accept="image/*" capture="user" class="cam-input" tabindex="-1" aria-hidden="true">
             </div>
             <div class="attendance-summary" id="techAttendanceSummary"></div>
             <div id="workdayGrid"></div>
@@ -4004,8 +4203,8 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
             <div id="employeeProfilePage" hidden></div>
           </div>
         </div>
-        <nav class="appnav appnav-4" aria-label="Menu app nhân viên"><button type="button" data-appnav="tech" data-screen="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>Công việc</button><button type="button" data-appnav="tech" data-screen="lienhe" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4.2 4.2 0 0 1 5.6-4L17.6 5l1.6 2.7 2.9-.6a4.2 4.2 0 0 1-5.5 4.1L8 19.9a2.1 2.1 0 0 1-3-3l8.7-8.6a4.2 4.2 0 0 1 .8-1.8Z"/></svg>Công cụ</button><button type="button" data-appnav="tech" data-screen="chamcong" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15.5h4"/></svg>Ngày công</button><button type="button" data-appnav="tech" data-screen="toi" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.5c.8-1.6 1.9-2.4 3.2-2.4s2.4.8 3.2 2.4M15 9.5h4M15 13h4"/></svg><span class="appnav-role">Cá nhân</span></button></nav>
       </div>
+        <nav class="appnav" aria-label="Menu app nhân viên"><button type="button" data-appnav="tech" data-screen="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>Công việc</button><button type="button" data-appnav="tech" data-screen="lienhe" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4.2 4.2 0 0 1 5.6-4L17.6 5l1.6 2.7 2.9-.6a4.2 4.2 0 0 1-5.5 4.1L8 19.9a2.1 2.1 0 0 1-3-3l8.7-8.6a4.2 4.2 0 0 1 .8-1.8Z"/></svg>Công cụ</button><button type="button" data-appnav="tech" data-screen="chamcong" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M7 15.5h4"/></svg>Ngày công</button><button type="button" data-appnav="tech" data-screen="toi" class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.5c.8-1.6 1.9-2.4 3.2-2.4s2.4.8 3.2 2.4M15 9.5h4M15 13h4"/></svg><span class="appnav-role">Cá nhân</span></button><button type="button" data-goto="home" aria-label="Ra trang web"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Web</button></nav>
     </div>
   </div>
 </main>
@@ -4033,6 +4232,7 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
         <button class="btn primary wide" type="button" id="adminLoginBtn">Đăng nhập</button>
       </form>
       <button class="btn ghost wide" type="button" data-goto="home" style="margin-top:11px">Về trang chủ web</button>
+      
     </div>
 
     <div id="adminDash" style="display:none">
@@ -4078,9 +4278,9 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
             <h3>Lưu trữ + đồng bộ Google Drive</h3>
             <p class="lead" style="margin:3px 0 0">Sổ phiếu, ca sửa, lịch hẹn giao nhân viên, nhân sự, chấm công, lương và đối soát đồng bộ về Drive của chủ trang.</p>
           </div>
-          <span class="sync-state" id="syncState"><span class="sq"></span><span id="syncStateTxt">Chưa nối Drive thật</span></span>
+          <span class="sync-state" id="syncState"><span class="sq"></span><span id="syncStateTxt">Đã gắn link Drive</span></span>
         </div>
-        <p class="hint" id="syncInfo">Chưa nối Google Drive. Bấm “Hướng dẫn nối Drive” làm một lần theo từng bước ở cuối phần nội bộ.</p>
+        <p class="hint" id="syncInfo">Link Web app đã gắn cứng trong trang. Nhập mật khẩu đồng bộ ở mục 7 cuối phần nội bộ rồi bấm “Đồng bộ dữ liệu này lên Drive”.</p>
         <div class="tool-btns" style="margin-top:14px">
           <button class="btn primary" type="button" id="syncNow">Đồng bộ ngay</button>
           <button class="btn ghost" type="button" id="backupBtn">Tải bản sao lưu</button>
@@ -4236,8 +4436,8 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
             </div>
             <div class="field">
               <label>Đăng ký gương mặt user</label>
-              <button class="btn ghost" type="button" id="staffFaceBtn">Quét gương mặt đăng ký luôn</button>
-              <p class="hint" id="staffFaceStatus" role="status" aria-live="polite">Khai báo user mới quét mặt đúng mới lưu được.</p>
+              
+              <p class="hint" id="staffFaceStatus" role="status" aria-live="polite">Khai báo user trên web; đăng ký gương mặt và chấm công trong app nhân viên.</p>
               <input id="staffFacePhoto" type="file" accept="image/*" capture="user" class="cam-input" tabindex="-1" aria-hidden="true">
             </div>
             <div class="field">
@@ -4261,35 +4461,6 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
           </div>
         </form>
 
-        <div class="face-station" id="faceStation">
-          <h4><svg class="h-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1.2-2.4 3.1-3.6 5.5-3.6s4.3 1.2 5.5 3.6"/></svg>Chấm công quét gương mặt</h4>
-          <p class="lead">Chọn đúng nhân sự rồi quét gương mặt. Trang kiểm tra ảnh có một gương mặt rõ trong khung, ghi lượt chấm công chờ quản lý xác nhận đúng người rồi mới tính lương. Ảnh gương mặt không lưu lên Drive; Drive chỉ lưu lượt chấm công và trạng thái đăng ký.</p>
-          <div class="face-grid">
-            <div class="field">
-              <label for="faceStaff">Nhân sự chấm công</label>
-              <select id="faceStaff"></select>
-            </div>
-            <div class="field">
-              <label for="faceDate">Ngày chấm công</label>
-              <input id="faceDate" type="date">
-            </div>
-            <div class="field">
-              <label for="faceUnits">Số công</label>
-              <select id="faceUnits">
-                <option value="1">1 công</option>
-                <option value="0.5">0,5 công</option>
-              </select>
-            </div>
-          </div>
-          <div class="face-actions">
-            <button class="btn primary" type="button" id="faceScanBtn">Quét gương mặt chấm công</button>
-            <button class="btn ghost" type="button" id="faceEnrollBtn">Đăng ký gương mặt</button>
-            <button class="btn ghost" type="button" id="manualAttendanceBtn">Chấm công tay</button>
-          </div>
-          <p class="face-status" id="faceStatus" role="status" aria-live="polite"></p>
-          <input id="facePhoto" type="file" accept="image/*" capture="user" class="cam-input" tabindex="-1" aria-hidden="true">
-        </div>
-
         <div class="payroll-wrap">
           <h4><svg class="h-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/></svg>Bảng lương kỳ hiện tại</h4>
           <table>
@@ -4298,7 +4469,7 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
           </table>
         </div>
 
-        <div class="attendance-wrap">
+        <div class="attendance-wrap" id="attendanceWrap">
           <h4><svg class="h-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Lượt chấm công gần đây</h4>
           <div class="attendance-list" id="attendanceList"></div>
         </div>
@@ -4501,7 +4672,7 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
 
             <p><b>F. Web nội bộ — Chấm công, bảng lương, ứng lương và thưởng</b></p>
             <ul>
-              <li>Khung <b>Chấm công quét gương mặt</b> trên web dùng khi quản lý cầm máy: chọn nhân sự, ngày, số công rồi bấm <b>Quét gương mặt chấm công</b>, <b>Đăng ký gương mặt</b> hoặc <b>Chấm công tay</b> giống app nội bộ.</li>
+              <li>Quét gương mặt chấm công chỉ ở app nhân viên (màn Ngày công); web quản lý không quét mặt.</li>
               <li><b>Lượt chấm công gần đây</b>: lượt quét gương mặt chờ xác nhận có nút <b>Xác nhận đúng người</b>; bấm xong mới cộng công vào bảng lương.</li>
               <li><b>Bảng lương kỳ hiện tại</b>: Tổng công = công đầu kỳ + công chấm thêm đã xác nhận. Lương ngày = lương tháng khai báo ÷ ngày công chuẩn; lương giờ = lương ngày ÷ 8. Lương công = tổng công × lương ngày. Còn lĩnh = lương công + thưởng đã duyệt − ứng lương đã duyệt. Cột Lương công hiện rõ phép chia lương tháng/ngày/giờ của từng người.</li>
               <li>Nhân viên xin ứng trong app: ở mục Ngày công nhập <b>Số tiền ứng</b>, <b>Lý do</b>, bấm <b>Chuyển</b>. Khoản này chờ duyệt, chưa trừ lương.</li>
@@ -4593,6 +4764,7 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
                   <span class="dg-line">Bấm <b>Triển khai</b>.</span>
                   <span class="dg-line">Google hỏi cấp quyền thì chọn Gmail của chủ trang → <b>Cho phép</b>.</span>
                   <span class="dg-line">Google cảnh báo chưa xác minh thì bấm <b>Nâng cao (Advanced)</b> → <b>Đi tới SuaDienGiaDung</b> → <b>Cho phép</b>.</span>
+                  <span class="dg-line"><b>Đã triển khai rồi mà trang báo Failed to fetch</b>: link gắn sẵn trong trang này đã kiểm tra từ ngoài — Google trả lời bình thường, không bắt đăng nhập, nên đừng triển khai lại. Bấm <b>Mở link Web app trong thẻ mới ↗</b> ở khung dưới: thẻ mới hiện <b>{"ok":true,"service":"SuaDienGiaDung"}</b> là link tốt, lỗi nằm ở chỗ máy/trình duyệt đang mở trang chặn đường gọi (mở trong khung xem trước của ứng dụng khác, tiện ích chặn quảng cáo, mạng). Khi đó cứ bấm <b>Đồng bộ dữ liệu này lên Drive</b>: trang tự gửi bằng đường dự phòng. Riêng <b>Tải dữ liệu từ Drive về</b> cần mở trang trực tiếp bằng Chrome (không mở trong khung xem trước), tắt VPN, tắt chặn quảng cáo cho trang này hoặc đổi Wi-Fi/4G rồi bấm lại. Chỉ khi mở thẳng link Web app mà Google bắt đăng nhập mới cần qua Apps Script bấm <b>Triển khai (Deploy) → Quản lý bản triển khai (Manage deployments)</b> → bút chì sửa bản hiện tại → <b>Ai có quyền truy cập (Who has access): Bất kỳ ai (Anyone)</b> → <b>Phiên bản (Version): Phiên bản mới (New version)</b> → <b>Triển khai</b>; sửa bản hiện tại để giữ nguyên link, <b>đừng tạo Bản triển khai mới</b> (sẽ ra link khác).</span>
                 </td></tr>
                 <tr><td><span class="dg-step">8</span></td><td>
                   <span class="dg-where">Google → quay lại trang này</span>
@@ -4600,7 +4772,7 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
                   <span class="dg-line">Copy link đó, dán vào <button class="dg-go" type="button" data-dg-focus="url">ô Link Web app ↓</button> ở khung dưới đây (hoặc ô <b>Địa chỉ đồng bộ</b> trong khung Drive phía trên rồi bấm <b>Lưu cấu hình</b>).</span>
                   <span class="dg-line">Nhập mật khẩu đồng bộ đúng y chang mật khẩu đã gõ sau dấu bằng ở bước 4 (chỉ gõ mật khẩu, không gõ hai dấu nháy đơn).</span>
                   <span class="dg-line">Bấm <button class="dg-go" type="button" data-dg-focus="up">Đồng bộ dữ liệu này lên Drive ↓</button> (lần đầu) hoặc <button class="dg-go" type="button" data-dg-focus="down">Tải dữ liệu từ Drive về ↓</button> (máy mới).</span>
-                  <span class="dg-line">Gửi link Web app đó cho Muse gắn cứng vào trang thì lần sau không phải dán lại link, chỉ nhập mật khẩu đồng bộ.</span>
+                  <span class="dg-line"><b>Link Web app của chủ trang đã gắn cứng vào trang này rồi</b> — mở lại trang không phải dán lại link, chỉ nhập mật khẩu đồng bộ ở khung dưới.</span>
                   <span class="dg-line"><b>Không gửi mật khẩu Google, không gửi mật khẩu đồng bộ.</b></span>
                 </td></tr>
               </tbody>
@@ -4616,12 +4788,13 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
               <p class="dg-copy-note" id="dgCopyNote" role="status" aria-live="polite"></p>
             </div>
             <div class="dg-form">
-              <h4>Dán link Web app vào đây (bước 8)</h4>
+              <h4>Link Web app đã gắn sẵn — nhập mật khẩu đồng bộ (bước 8)</h4>
               <p>
                 <span class="dg-line">Lần đầu nối xong bấm <b>Đồng bộ dữ liệu này lên Drive</b> để đưa dữ liệu hiện tại lên.</span>
                 <span class="dg-line">Máy mới, muốn lấy bản trên Drive về thì bấm <b>Tải dữ liệu từ Drive về</b> — bản trên Drive sẽ thay dữ liệu đang xem trên máy này.</span>
                 <span class="dg-line">Nối xong, duyệt tiền nộp bộ hay cập nhật thanh toán là trang tự đồng bộ lên Drive.</span>
-                <span class="dg-line">Link và mật khẩu đồng bộ chỉ giữ trong phiên mở trang này; đóng trang mở lại thì nhập lại, hoặc gửi link Web app cho Muse gắn cứng.</span>
+                <span class="dg-line">Link Web app đã gắn cứng trong trang, mở lại trang vẫn còn. Mật khẩu đồng bộ chỉ giữ trong phiên mở trang này; đóng trang mở lại thì nhập lại mật khẩu.</span>
+                <span class="dg-line"><b>Một link Web app chỉ dùng cho một trang này thôi.</b> Một Drive giữ được dữ liệu của nhiều trang: mỗi trang tạo một dự án Apps Script riêng để có link và mật khẩu đồng bộ riêng, đồng thời đặt tên file dữ liệu riêng cho trang đó (dòng <b>FILE_NAME</b> trong đoạn script; trang này đang dùng <b>DienGiaDung-Database</b>). Dùng chung một link, hoặc chung một tên file trong cùng một Drive, thì dữ liệu các trang sẽ đè lên nhau. Tạo dự án Apps Script mới là ra link Web app mới; sửa bản triển khai của dự án cũ thì link cũ giữ nguyên.</span>
               </p>
               <div class="field">
                 <label for="dgUrl">Link Web app</label>
@@ -4634,6 +4807,8 @@ h1,h2,h3,h4,h5,p,li,td,th,dt,dd,button,a,label,span,b,small{
               <div class="dg-actions">
                 <button class="btn primary" type="button" id="dgUp">Đồng bộ dữ liệu này lên Drive</button>
                 <button class="btn ghost" type="button" id="dgDown">Tải dữ liệu từ Drive về</button>
+                <button class="btn ghost" type="button" id="dgCheck">Kiểm tra link Web app</button>
+                <a class="btn ghost" id="dgOpen" href="https://script.google.com/macros/s/AKfycbykNNwoDlD5NHJFwN2orkNX_uYrRkFd_3-S2bbQwfu6qyfIeX1NPEjl-AnTckl-126F/exec" target="_blank" rel="noopener">Mở link Web app trong thẻ mới ↗</a>
               </div>
               <p class="dg-status" id="dgStatus" role="status" aria-live="polite"></p>
             </div>
@@ -4772,32 +4947,33 @@ function openCamera(title, onCapture, input){
 }
 
 /* ---------- Chuyển luồng ---------- */
-function showView(name){
-  /* Thống nhất: đang ở trong app (khách / nhân viên) thì bấm gì cũng ở
-     trong app, không nhảy về web (trang chủ web / quản lý web).
-     Web chỉ mở khi đang ở web; nút nào trong app còn trỏ về web thì
-     đưa về đúng màn app tương ứng. */
+/* Cuộn giống VNPT/Viettel: trang là vùng cuộn duy nhất, không
+   khóa cuộn, không khung lồng. app-open chỉ để nhận diện đang
+   trong app; đưa ra window để đoạn khởi tạo cuối trang gọi được
+   ngay lần mở đầu (điện thoại vào thẳng app). */
+function syncAppOpen(){
+  var inApp = !!document.querySelector("#view-client.active,#view-tech.active");
+  document.body.classList.toggle("app-open", inApp);
+}
+window.syncAppOpen = syncAppOpen;
+function resetAppScroll(view){
+  var body = view ? view.querySelector(".phone-body") : null;
+  if (body) body.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+function showView(name, force){
+  /* HỆ THỐNG CỨNG — WEB LÀ WEB, APP LÀ APP:
+     - Mở link: WEB trang chủ. Chỉ thẻ App (force) mới vào app khách.
+     - Trong app: Khách <-> Nội bộ (app nhân viên) ở yên trong app;
+       bấm Web ở menu dưới mới ra WEB trang chủ.
+     - Trên web: Nội bộ là WEB quản lý (view-admin) ở yên trên web,
+       không bao giờ biến thành app; app không bao giờ biến thành
+       web nội bộ. Quét mặt/chấm công chỉ ở app nhân viên. */
   var currentView = document.querySelector(".view.active");
-  var inApp = currentView &&
-    (currentView.id === "view-client" || currentView.id === "view-tech");
-  if (inApp && (name === "home" || name === "admin")){
-    if (typeof closeDiag === "function") closeDiag();
-    var appName = name === "admin" ? "tech" : "client";
-    $$(".view").forEach(function(v){
-      v.classList.toggle("active", v.id === "view-" + appName);
-    });
-    if (typeof appScreen === "function")
-      appScreen(appName, name === "admin" &&
-        !(typeof ACCESS !== "undefined" && ACCESS && ACCESS.userAuthenticated)
-        ? "toi" : "home");
-    var appActive = document.querySelector(".view.active");
-    if (appActive) appActive.scrollTop = 0;
-    window.scrollTo(0, 0);
-    return;
-  }
-  /* Web là web, app là app: nội bộ trên web luôn ở web quản lý,
-     chưa đăng nhập quản lý thì hiện khung đăng nhập ngay trên web,
-     tuyệt đối không nhảy vào app nội bộ. */
+  var cur = currentView ? currentView.id.replace("view-","") : "home";
+  var inApp = cur === "client" || cur === "tech";
+  if ((name === "client" || name === "tech") && !inApp && !force) return;
+  if (name === "admin" && inApp) return;
   if (name === "admin"){
     var isManagerWeb = typeof ACCESS !== "undefined" && ACCESS &&
       ACCESS.userAuthenticated && ACCESS.role === "manager";
@@ -4810,10 +4986,8 @@ function showView(name){
   if (name === "tech" && typeof appScreen === "function")
     appScreen("tech", (typeof ACCESS !== "undefined" && ACCESS && ACCESS.userAuthenticated)
       ? "home" : "toi");
-  /* Trang ngoài đã khóa: đưa vùng cuộn của luồng vừa mở về đầu trang */
-  var active = document.querySelector(".view.active");
-  if (active) active.scrollTop = 0;
-  window.scrollTo(0, 0);
+  syncAppOpen();
+  resetAppScroll(document.querySelector(".view.active"));
   if ((name === "tech" || name === "admin") && typeof checkReminders === "function" &&
       typeof ACCESS !== "undefined" && ACCESS && ACCESS.userAuthenticated)
     setTimeout(function(){ checkReminders(false); }, 60);
@@ -4843,7 +5017,9 @@ function goAccess(sw, name){
   var wait = (reduced || already) ? 0 : 300;
   setTimeout(function(){
     closeDiag();
-    showView(name);
+    /* Gạt Khách/Nội bộ là chuyển màn TRONG APP: Nội bộ = app nhân
+       viên, tuyệt đối không nhảy ra web quản lý. */
+    showView(name, true);
     if (name === "client" && typeof appScreen === "function") appScreen("client", "toi");
     setRoleLabel("client", "Khách");
     setRoleLabel("tech", "Cá nhân");
@@ -4916,7 +5092,8 @@ document.addEventListener("click", function(e){
       if (loginCard) loginCard.style.display = "none";
       if (dash) dash.style.display = "flex";
     }
-    showView(g.dataset.goto);
+    /* Chỉ nút App ghi rõ mới được qua app; nút thường ở web ở lại web */
+    showView(g.dataset.goto, !!g.dataset.appEntry);
   }
   var c = e.target.closest ? e.target.closest("[data-copy]") : null;
   if (c) copyPhone(c.dataset.copy);
@@ -8001,14 +8178,14 @@ function employeeJobSummary(staffId){
 function alignDetailUnderBoard(board, detail){
   if (!board || !detail) return;
   requestAnimationFrame(function(){
-    var scroller = board.closest ? board.closest(".screen-scroll") : null;
-    if (!scroller) return;
-    var sr = scroller.getBoundingClientRect();
     var br = board.getBoundingClientRect();
     var dr = detail.getBoundingClientRect();
-    if (br.top > sr.top + 1) return; /* lưới chưa dính đầu màn thì giữ nguyên vị trí */
+    /* Trang là vùng cuộn duy nhất: lưới dính ngay dưới đầu app */
+    var head = document.querySelector(".view.active .phone .idhead");
+    var topEdge = head ? head.getBoundingClientRect().bottom : 0;
+    if (br.top > topEdge + 1) return; /* lưới chưa dính dưới đầu app thì giữ nguyên */
     var delta = dr.top - (br.bottom + 11);
-    if (Math.abs(delta) > 2) scroller.scrollTop += delta;
+    if (Math.abs(delta) > 2) window.scrollBy(0, delta);
   });
 }
 /* Bên Tôi chỉ lý lịch. Việc sắp xếp ngay ở Ca sửa:
@@ -8511,7 +8688,8 @@ function bindGridCells(board){
 }
 /* Còn lại nhảy từng giây, đổi màu ngay tại ô, không vẽ lại lưới */
 setInterval(function(){
-  var cells = $$("[data-grid-cell]");
+  if (document.hidden) return;
+  var cells = $$(".view.active [data-grid-cell]");
   if (!cells.length) return;
   var now = Date.now();
   cells.forEach(function(cell){
@@ -8590,6 +8768,11 @@ $("#reminderOpen").addEventListener("click", function(){
   REMINDER_STATE.paused = true;
   stopReminderSound();
   $("#reminderPanel").classList.remove("show");
+  if (!document.querySelector("#view-client.active,#view-tech.active")){
+    var dp = $("#dispatchPanel");
+    if (dp) dp.scrollIntoView({ behavior:"smooth", block:"start" });
+    return;
+  }
   showView("tech");
   if (first && first.type === "Ca sửa"){
     selectJob(first.ref.id);
@@ -10834,7 +11017,7 @@ function renderStaffGrid(){
         '<div><b>' + stats.open + ' việc</b><span>Chưa xong · ' + stats.done + ' xong</span></div>' +
         '<div><b>' + fmtWorkdays(pay.total) + ' công</b><span>' + pending + ' chấm chờ xác nhận</span></div>' +
         '<div><b>' + amountFmt(pay.net) + '</b><span>Còn lĩnh</span></div>' +
-        '<div><b>' + esc(faceStatusLabel(staff)) + '</b><span>Chấm mặt</span></div>' +
+        '<div><b>' + esc(faceStatusLabel(staff)) + '</b><span>Gương mặt (app)</span></div>' +
       '</span></button>';
   }).join("") : '<p class="profile-empty">Không có nhân viên nào khớp bộ lọc.</p>';
   $$("[data-staff-card]", grid).forEach(function(btn){
@@ -10901,10 +11084,10 @@ function renderStaffDetail(){
       } else if (action === "attendance"){
         selectedStaffId = staff.id;
         renderStaff();
-        $("#faceStation").scrollIntoView({ behavior:"smooth", block:"start" });
+        $("#attendanceWrap").scrollIntoView({ behavior:"smooth", block:"start" });
       } else if (action === "work"){
-        showView("tech");
-        appScreen("tech", "giaoviec");
+        /* Web là web: kiểm tra việc ngay trên web quản lý */
+        $("#dispatchPanel").scrollIntoView({ behavior:"smooth", block:"start" });
       } else if (action === "confirm-attendance"){
         pendingAttendance.forEach(function(r){ r.status = "confirmed"; });
         renderStaff(); renderKpi();
@@ -10921,6 +11104,10 @@ function renderStaffDetail(){
   $$("[data-profile-open]", box).forEach(function(btn){
     btn.addEventListener("click", function(){
       var parts = btn.dataset.profileOpen.split(":");
+      if (!document.querySelector("#view-tech.active")){
+        $("#dispatchPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+        return;
+      }
       showView("tech");
       if (parts[0] === "job"){ selectJob(parts[1]); appScreen("tech", "ca"); }
       else { selectAppointment(parts[1]); appScreen("tech", "lichhen"); }
@@ -10935,10 +11122,10 @@ function fillStaffForm(staff){
   pendingStaffFace = null;
   var faceSt2 = $("#staffFaceStatus");
   if (faceSt2) faceSt2.textContent = staff.faceStatus === "enrolled"
-    ? "User này đã đăng ký gương mặt. Quét lại nếu muốn cập nhật mẫu."
+    ? "User này đã đăng ký gương mặt trong app."
     : staff.faceStatus === "pending"
-      ? "Gương mặt user này đang chờ xác nhận. Quét lại để đăng ký luôn."
-      : "User này chưa đăng ký gương mặt. Bấm quét để đăng ký luôn.";
+      ? "Gương mặt user này đang chờ xác nhận trong app."
+      : "User này chưa đăng ký gương mặt. Đăng ký trong app nhân viên.";
   $("#staffName").value = staff.name || "";
   $("#staffAccessRole").value = staff.accessRole || "staff";
   $("#staffPhone").value = formatPhone(staff.phone);
@@ -10957,7 +11144,7 @@ function clearStaffForm(){
   pendingStaffAvatar = "";
   pendingStaffFace = null;
   var faceSt = $("#staffFaceStatus");
-  if (faceSt) faceSt.textContent = "Khai báo user mới quét mặt đúng mới lưu được.";
+  if (faceSt) faceSt.textContent = "Khai báo user trên web; đăng ký gương mặt và chấm công trong app nhân viên.";
   $("#staffForm").reset();
   $("#staffOpening").value = "0";
   $("#staffStandardDays").value = "26";
@@ -11337,9 +11524,9 @@ function readAttendanceControls(source){
     };
   }
   return {
-    staffId: $("#faceStaff").value,
-    date: $("#faceDate").value,
-    units: parseFloat($("#faceUnits").value)
+    staffId: ACCESS.staffId,
+    date: offsetISODate(0),
+    units: techAttendanceUnits
   };
 }
 function syncAttendanceControls(source){
@@ -11669,10 +11856,8 @@ function saveStaffForm(){
     ? STAFF.filter(function(s){ return s.id === editingStaffId; })[0]
     : null;
   var isNew = !staff;
-  if (isNew && (!pendingStaffFace || !pendingStaffFace.ok)){
-    toast("Khai báo user mới quét mặt đúng mới lưu được — bấm Quét gương mặt đăng ký luôn giúp em");
-    $("#staffFaceBtn").focus(); return;
-  }
+  /* Web không quét mặt: khai báo trên web lưu thẳng, gương mặt
+     đăng ký/chấm công trong app nhân viên. */
   if (!staff){
     staff = {
       id:(accessRole === "manager" ? "QL" : "NV") + String(Date.now()).slice(-6),
@@ -11763,7 +11948,7 @@ renderManagementAll();
    trong Drive của chủ trang (bảng hướng dẫn + đoạn script ở mục 7):
    dán link Web app + mật khẩu đồng bộ là trang đọc/ghi thật.
    Link và mật khẩu chỉ giữ trong phiên mở trang này. */
-var DRIVE_WEB_APP_URL = ""; /* ← dán link https://script.google.com/macros/s/.../exec vào đây để gắn cứng */
+var DRIVE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbykNNwoDlD5NHJFwN2orkNX_uYrRkFd_3-S2bbQwfu6qyfIeX1NPEjl-AnTckl-126F/exec"; /* link Web app moi cua chu trang, da gan cung va kiem tra noi duoc 2026-12-31 */
 var DG_CODE = [
 "// Sửa Điện Gia Dụng — lưu dữ liệu nội bộ vào Google Drive của chủ trang",
 "// Dán toàn bộ đoạn này vào Apps Script (xóa code mẫu trước),",
@@ -12045,14 +12230,166 @@ function applyBackupData(data){
   updateKpis();
   applyAccessUI(false);
 }
-function dgPost(payload){
-  return fetch(dgState.url, { method:"POST",
+function dgIsNetErr(e){
+  return /failed to fetch|load failed|networkerror|aborted|timeout/i
+    .test(e && e.message ? e.message : "");
+}
+/* Chẩn đoán ngay trên máy đang mở trang: Failed to fetch mà mở thẳng link
+   trong thẻ mới vẫn hiện {"ok":true...} thì link và quyền Anyone đều tốt,
+   đường gọi bị chặn ở khung/trình duyệt/mạng của máy này. */
+function dgContextHint(){
+  if (navigator && navigator.onLine === false)
+    return "Máy đang mất mạng — nối Wi-Fi/4G rồi bấm lại nhé.";
+  var inFrame = false;
+  try { inFrame = window.self !== window.top; } catch(e){ inFrame = true; }
+  if (inFrame)
+    return "Trang đang mở trong khung xem trước của ứng dụng khác — khung đó chặn trang gọi tới Google. Anh mở trang trực tiếp bằng Chrome (không qua khung xem trước) rồi bấm lại; riêng nút Đồng bộ lên Drive trang đã tự gửi bằng đường dự phòng.";
+  if (window.location && window.location.protocol === "file:")
+    return "Trang đang mở từ file trên máy. Nếu trình duyệt vẫn chặn, anh mở file này bằng Chrome, tắt VPN, tắt tiện ích chặn quảng cáo cho trang này, hoặc đổi Wi-Fi/4G rồi bấm lại nhé.";
+  return "Anh thử tắt VPN, tắt tiện ích chặn quảng cáo cho trang này, mở trang trực tiếp bằng Chrome (đưa lên web rồi mở bằng link web), hoặc đổi Wi-Fi/4G rồi bấm lại nhé.";
+}
+function dgServerResult(j){
+  if (j && j.ok) return j;
+  var err = new Error((j && j.error) || "Drive chưa nhận dữ liệu");
+  err.dgServer = true; /* Google đã trả lời: sai mật khẩu… thì không thử lại */
+  throw err;
+}
+function dgFetchOnce(payload){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 45000) : null;
+  return fetch(dgState.url, { method:"POST", mode:"cors", credentials:"omit",
+    referrerPolicy:"no-referrer", redirect:"follow", cache:"no-store",
     headers:{ "Content-Type":"text/plain;charset=utf-8" },
-    body: JSON.stringify(payload) })
+    body: JSON.stringify(payload),
+    signal: ctrl ? ctrl.signal : undefined })
     .then(function(r){ return r.json(); })
     .then(function(j){
-      if (j && j.ok) return j;
-      throw new Error((j && j.error) || "Drive chưa nhận dữ liệu");
+      if (timer) clearTimeout(timer);
+      return dgServerResult(j);
+    }, function(e){
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+}
+/* Đường thứ hai: XMLHttpRequest — vài trình duyệt/webview chặn fetch tới
+   script.google.com nhưng vẫn cho XHR đi, và ngược lại. */
+function dgXhrOnce(payload){
+  return new Promise(function(resolve, reject){
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", dgState.url, true);
+    xhr.timeout = 45000;
+    xhr.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+    xhr.onload = function(){
+      try { resolve(dgServerResult(JSON.parse(xhr.responseText))); }
+      catch(e){ reject(e && e.dgServer ? e : new Error("Failed to fetch")); }
+    };
+    xhr.onerror = function(){ reject(new Error("Failed to fetch")); };
+    xhr.ontimeout = function(){ reject(new Error("timeout")); };
+    xhr.send(JSON.stringify(payload));
+  });
+}
+/* Đường dự phòng cuối cho việc GỬI LÊN: gửi form POST vào khung ẩn.
+   Form đi được qua nhiều chỗ fetch/XHR bị chặn (khung xem trước, tiện ích
+   chặn quảng cáo). Thân form text/plain được dựng để Google đọc đúng JSON:
+   trường _pad nhận giá trị "=" do dấu = của form chen vào. Đã kiểm chứng
+   với link thật: Google đọc đúng và trả lời. Không đọc lại được phản hồi
+   khác nguồn nên kết quả là "đã gửi, chưa xác nhận" — trừ khi tải thử về
+   đối chiếu được mốc sao lưu. */
+function dgFormSave(payload){
+  return new Promise(function(resolve){
+    var frameName = "dgFrame" + Date.now();
+    var frame = document.createElement("iframe");
+    frame.name = frameName;
+    frame.style.display = "none";
+    frame.setAttribute("aria-hidden", "true");
+    var form = document.createElement("form");
+    form.method = "POST";
+    form.action = dgState.url;
+    form.target = frameName;
+    form.enctype = "text/plain";
+    form.acceptCharset = "UTF-8";
+    form.style.display = "none";
+    var p = {};
+    for (var k in payload) p[k] = payload[k];
+    p._pad = "";
+    var s = JSON.stringify(p);
+    var marker = '"_pad":""';
+    var i = s.lastIndexOf(marker);
+    var input = document.createElement("input");
+    input.type = "hidden";
+    input.name = s.slice(0, i) + '"_pad":"';
+    input.value = '"}';
+    form.appendChild(input);
+    var done = false, stage = 0, sentAt = 0;
+    function finish(){
+      if (done) return;
+      done = true;
+      setTimeout(function(){
+        if (frame.parentNode) frame.parentNode.removeChild(frame);
+        if (form.parentNode) form.parentNode.removeChild(form);
+      }, 500);
+      resolve({ ok:true, unverified:true, viaForm:true });
+    }
+    function submitForm(){
+      if (stage > 0) return;
+      stage = 1;
+      sentAt = Date.now();
+      try { form.submit(); } catch(e){ finish(); return; }
+      setTimeout(finish, 45000);
+    }
+    /* Khung ẩn nạp trang trắng trước: chờ nạp xong mới gửi form, lần nạp
+       sau là phản hồi của Google (Google đã ghi xong mới trả lời). */
+    frame.onload = function(){
+      if (stage === 0) { submitForm(); return; }
+      var waited = Date.now() - sentAt;
+      setTimeout(finish, waited < 2500 ? 2500 - waited : 300);
+    };
+    frame.src = "about:blank";
+    document.body.appendChild(frame);
+    document.body.appendChild(form);
+    setTimeout(submitForm, 2000);
+  });
+}
+function dgWait(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+function dgVerifySaved(payload){
+  return dgFetchOnce({ action:"load", ownerKey:dgState.key })
+    .then(function(j){
+      var raw = j && j.data ? j.data.noiBo : "";
+      var sentAt = "";
+      try { sentAt = JSON.parse(payload.data).sao_luu_luc || ""; } catch(x){}
+      var gotAt = "";
+      try { gotAt = JSON.parse(raw).sao_luu_luc || ""; } catch(x){}
+      if (raw && sentAt && gotAt === sentAt) return { ok:true, verified:true };
+      return { ok:true, unverified:true };
+    })
+    .catch(function(){ return { ok:true, unverified:true }; });
+}
+function dgPost(payload){
+  /* Thứ tự thử: fetch (2 lần) → XHR → riêng gửi lên thì form dự phòng.
+     Google đã trả lời (sai mật khẩu…) thì dừng ngay, không thử đường khác. */
+  return dgFetchOnce(payload)
+    .catch(function(e){
+      if (e && e.dgServer) throw e;
+      return dgWait(1200).then(function(){ return dgFetchOnce(payload); });
+    })
+    .catch(function(e){
+      if (e && e.dgServer) throw e;
+      return dgXhrOnce(payload);
+    })
+    .catch(function(e){
+      if ((e && e.dgServer) || payload.action !== "save") throw e;
+      return fetch(dgState.url, { method:"POST", mode:"no-cors",
+        credentials:"omit", referrerPolicy:"no-referrer", redirect:"follow",
+        cache:"no-store", headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body: JSON.stringify(payload) })
+        .then(function(){ return dgVerifySaved(payload); })
+        .catch(function(){
+          return dgFormSave(payload).then(function(r){
+            return dgVerifySaved(payload).then(function(v){
+              return v.verified ? v : r;
+            });
+          });
+        });
     });
 }
 function dgSave(){
@@ -12068,6 +12405,7 @@ function dgMarkConnected(msg){
   $("#dgStatus").textContent = msg;
   $("#dgUrl").value = dgState.url;
   $("#scriptUrl").value = dgState.url;
+  if (typeof dgSyncOpenLink === "function") dgSyncOpenLink(dgState.url);
 }
 function dgReadForm(){
   var url = ($("#dgUrl").value || $("#scriptUrl").value).trim().replace(/\?.*$/, "");
@@ -12090,7 +12428,7 @@ function dgReadForm(){
 function dgRun(up){
   if (dgState.busy || !dgReadForm()) return;
   dgState.busy = true;
-  var btns = [$("#dgUp"), $("#dgDown"), $("#syncNow")];
+  var btns = [$("#dgUp"), $("#dgDown"), $("#dgCheck"), $("#syncNow")];
   btns.forEach(function(b){ b.disabled = true; });
   $("#syncState").classList.add("busy");
   $("#syncStateTxt").textContent = up ? "Đang đồng bộ lên Drive…" : "Đang tải dữ liệu từ Drive…";
@@ -12099,6 +12437,12 @@ function dgRun(up){
   var job = up ? dgSave() : dgPost({ action:"load", ownerKey:dgState.key });
   job.then(function(j){
     if (up){
+      if (j && j.unverified){
+        $("#syncStateTxt").textContent = "Đã thử gửi · chưa xác nhận";
+        $("#dgStatus").textContent = "Trang đã thử gửi dữ liệu lên Drive bằng đường dự phòng, nhưng chưa xác nhận được Google đã ghi (máy này chặn trang đọc phản hồi, hoặc mật khẩu đồng bộ chưa đúng). Anh mở Drive xem file DienGiaDung-Database có vừa cập nhật giờ mới không; chưa thấy thì tắt VPN, mở trang bằng link web trong Chrome rồi bấm Đồng bộ lại nhé.";
+        toast("Đã thử gửi — chưa xác nhận được, kiểm tra Drive giúp em nhé");
+        return;
+      }
       dgMarkConnected("Đã đồng bộ lên Drive ✓ Dữ liệu nằm trong file DienGiaDung-Database trong Drive của chủ trang.");
       toast("Đã đồng bộ lên Google Drive ✓");
       return;
@@ -12112,9 +12456,14 @@ function dgRun(up){
     dgMarkConnected("Đã tải dữ liệu từ Drive về ✓ Từ giờ giao việc, yêu cầu hỗ trợ, nghiệm thu, chấm công, ứng/thưởng, lương và thanh toán thay đổi xong trang tự đồng bộ lên Drive.");
     toast("Đã tải dữ liệu từ Drive ✓");
   }).catch(function(e){
-    $("#syncStateTxt").textContent = "Chưa nối Drive thật";
-    $("#dgStatus").textContent = "Chưa nối được: " + (e && e.message ? e.message : "kiểm tra lại link Web app và mật khẩu đồng bộ") +
-      ". Kiểm tra bước 6–7 đã chọn Web app, Execute as: Me, Who has access: Anyone chưa nhé.";
+    $("#syncStateTxt").textContent = DRIVE_WEB_APP_URL ? "Đã gắn link · chưa đồng bộ" : "Chưa nối Drive thật";
+    var em = e && e.message ? e.message : "";
+    if (/failed to fetch|load failed|networkerror|aborted/i.test(em)){
+      $("#dgStatus").textContent = "Máy này chưa gọi được tới link Web app (Failed to fetch) dù trang đã thử mấy đường. Link gắn sẵn đã kiểm tra từ ngoài: Google trả lời bình thường, không bắt đăng nhập — anh bấm Mở link Web app trong thẻ mới ↗ ở dưới, thẻ mới hiện {\"ok\":true,\"service\":\"SuaDienGiaDung\"} là link tốt, đừng triển khai lại. " + dgContextHint();
+    } else {
+      $("#dgStatus").textContent = "Chưa nối được: " + (em || "kiểm tra lại link Web app và mật khẩu đồng bộ") +
+        ". Kiểm tra bước 6–7 đã chọn Web app, Execute as: Me, Who has access: Anyone chưa nhé.";
+    }
     openDriveGuide();
   }).then(function(){
     dgState.busy = false;
@@ -12125,7 +12474,12 @@ function dgRun(up){
 /* Đã nối Drive thì thay đổi xong tự đồng bộ, không làm phiền bằng hộp thoại */
 function dgAutoSync(){
   if (!dgConnected() || dgState.busy) return;
-  dgSave().then(function(){
+  dgSave().then(function(j){
+    if (j && j.unverified){
+      $("#syncStateTxt").textContent = "Đã thử gửi · chưa xác nhận";
+      $("#dgStatus").textContent = "Trang đã thử gửi thay đổi mới lên Drive bằng đường dự phòng, chưa xác nhận được Google đã ghi — bấm Đồng bộ dữ liệu này lên Drive để thử lại và xác nhận nhé.";
+      return;
+    }
     dgMarkConnected("Đã tự đồng bộ thay đổi mới lên Drive ✓");
   }).catch(function(){
     $("#dgStatus").textContent = "Thay đổi mới chưa đồng bộ được lên Drive — kiểm tra mạng rồi bấm Đồng bộ ngay nhé.";
@@ -12146,14 +12500,77 @@ $("#guideBtn").addEventListener("click", function(){ scrollToGuide(false); });
 $("#driveGuideBtn").addEventListener("click", function(){ scrollToGuide(true); });
 $("#syncNow").addEventListener("click", function(){
   if (dgConnected() || ($("#dgUrl").value.trim() && $("#dgKey").value)) { dgRun(true); return; }
+  if ($("#dgUrl").value.trim()){
+    toast("Link Web app đã gắn sẵn — nhập mật khẩu đồng bộ rồi bấm Đồng bộ nhé");
+    scrollToGuide(true);
+    setTimeout(function(){ $("#dgKey").focus({ preventScroll:true }); }, 500);
+    return;
+  }
   toast("Chưa nối Drive — làm theo hướng dẫn mục 7 ở cuối phần nội bộ nhé");
   scrollToGuide(true);
 });
 $("#dgUp").addEventListener("click", function(){ dgRun(true); });
 $("#dgDown").addEventListener("click", function(){ dgRun(false); });
-$("#dgUrl").addEventListener("input", function(){ $("#scriptUrl").value = this.value; });
-$("#scriptUrl").addEventListener("input", function(){ $("#dgUrl").value = this.value; });
-if (DRIVE_WEB_APP_URL){ $("#dgUrl").value = DRIVE_WEB_APP_URL; $("#scriptUrl").value = DRIVE_WEB_APP_URL; }
+$("#dgCheck").addEventListener("click", function(){
+  var url = ($("#dgUrl").value || $("#scriptUrl").value).trim().replace(/\?.*$/, "");
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)){
+    $("#dgStatus").textContent = "Link chưa đúng dạng https://script.google.com/macros/s/…/exec — copy lại link Web app ở bước 8 nhé.";
+    $("#dgUrl").focus();
+    return;
+  }
+  var btn = $("#dgCheck");
+  btn.disabled = true;
+  $("#dgStatus").textContent = "Đang kiểm tra link Web app…";
+  function checkXhr(){
+    return new Promise(function(resolve, reject){
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.timeout = 30000;
+      xhr.onload = function(){
+        try { resolve(JSON.parse(xhr.responseText)); }
+        catch(e){ reject(e); }
+      };
+      xhr.onerror = function(){ reject(new Error("Failed to fetch")); };
+      xhr.ontimeout = function(){ reject(new Error("timeout")); };
+      xhr.send();
+    });
+  }
+  fetch(url, { method:"GET", mode:"cors", credentials:"omit",
+      referrerPolicy:"no-referrer", redirect:"follow", cache:"no-store" })
+    .then(function(r){ return r.json(); })
+    .catch(function(){ return checkXhr(); })
+    .then(function(j){
+      if (j && j.ok && j.service){
+        $("#dgStatus").textContent = "Link Web app chạy tốt ✓ Google trả lời bình thường và không bắt đăng nhập. Nhập mật khẩu đồng bộ rồi bấm Đồng bộ dữ liệu này lên Drive nhé.";
+      } else {
+        $("#dgStatus").textContent = "Link mở được nhưng Google trả về không đúng đoạn script của trang này — kiểm tra lại đã dán đúng đoạn script và triển khai bản mới nhất chưa nhé.";
+      }
+    })
+    .catch(function(){
+      $("#dgStatus").textContent = "Máy này chưa gọi được tới link Web app (Failed to fetch) bằng cả hai đường gọi. Anh bấm Mở link Web app trong thẻ mới ↗ ngay bên cạnh: thẻ mới hiện {\"ok\":true,\"service\":\"SuaDienGiaDung\"} là link tốt và đã để Anyone, lỗi nằm ở chỗ mở trang trên máy này. " + dgContextHint() + " Cứ nhập mật khẩu rồi bấm Đồng bộ dữ liệu này lên Drive — trang tự gửi bằng đường dự phòng.";
+    })
+    .then(function(){ btn.disabled = false; });
+});
+function dgSyncOpenLink(url){
+  var a = $("#dgOpen");
+  if (a && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)) a.href = url;
+}
+$("#dgUrl").addEventListener("input", function(){
+  $("#scriptUrl").value = this.value;
+  dgSyncOpenLink(this.value.trim().replace(/\?.*$/, ""));
+});
+$("#scriptUrl").addEventListener("input", function(){
+  $("#dgUrl").value = this.value;
+  dgSyncOpenLink(this.value.trim().replace(/\?.*$/, ""));
+});
+if (DRIVE_WEB_APP_URL){
+  $("#dgUrl").value = DRIVE_WEB_APP_URL;
+  $("#scriptUrl").value = DRIVE_WEB_APP_URL;
+  $("#syncStateTxt").textContent = "Đã gắn link Drive";
+  $("#syncInfo").textContent = "Link Web app đã gắn cứng trong trang. Nhập mật khẩu đồng bộ ở mục 7 cuối phần nội bộ rồi bấm \u201cĐồng bộ dữ liệu này lên Drive\u201d.";
+  dgSyncOpenLink(DRIVE_WEB_APP_URL);
+  $("#dgStatus").textContent = "Link Web app đã gắn cứng trong trang, đã kiểm tra từ ngoài Google trả lời bình thường. Anh nhập mật khẩu đồng bộ rồi bấm Đồng bộ dữ liệu này lên Drive; muốn thử ngay trên máy này thì bấm Kiểm tra link Web app.";
+}
 $("#saveScript").addEventListener("click", function(){
   var scriptUrl = $("#scriptUrl").value.trim().replace(/\?.*$/, "");
   if (!scriptUrl){ toast("Dán địa chỉ Apps Script vào ô trên giúp em"); $("#scriptUrl").focus(); return; }
@@ -12594,8 +13011,7 @@ function appScreen(app, screen){
   $$(".need.open", view).forEach(function(n){ n.classList.remove("open"); });
   var navScreen = (app === "tech" && (screen === "giaoviec" || screen === "ca" || screen === "lichhen")) ? "home" : screen;
   $$("[data-appnav]", view).forEach(function(b){ b.classList.toggle("on", b.dataset.screen === navScreen); });
-  var scroller = phone ? phone.querySelector(".screen-scroll") : null;
-  if (scroller) scroller.scrollTop = 0; /* cuộn trong màn hình máy, trang ngoài đứng yên */
+  resetAppScroll(view); /* đổi màn là vùng cuộn app về đầu */
 }
 /* Web không qua app: mọi nút trên web ở lại web, chỉ thẻ App hông
    phải (data-goto="client" trên .app-side-tab) mới vào app khách. */
@@ -12676,7 +13092,7 @@ function closeFullMap(){
 function openFullMap(lat, lng, opener){
   closeFullMap();
   mapFullOpener = opener || null;
-  var screen = opener && opener.closest ? opener.closest(".screen") : null;
+  var screen = opener && opener.closest ? opener.closest(".phone") : null;
   var el = document.createElement("div");
   el.className = "map-full" + (screen ? "" : " is-fixed");
   el.setAttribute("role", "dialog");
@@ -13952,7 +14368,7 @@ function tabsHtml(where){
   var t=layerTab[where], n=bellCount();
   function tab(i,icon,label,badge){
     return '<button type="button" class="chrome-tab'+(t===i?' on':'')+'" data-layer-tab="'+where+':'+i+'" role="tab" aria-selected="'+(t===i)+'">'+
-      icon+label+(badge?'<span class="dot">'+badge+'</span>':'')+'</button>';
+      icon+'<span class="tab-label">'+label+'</span>'+(badge?'<span class="dot">'+badge+'</span>':'')+'</button>';
   }
   return '<div class="chrome-tabs" role="tablist">'+
     tab(1,IC.work,'1 · Công việc',n||'')+tab(2,IC.pay,'2 · Công · Lương','')+tab(3,IC.id,'3 · Lý lịch','')+'</div>';
@@ -14383,215 +14799,57 @@ renderLayers();
 })();
 </script>
 <script>
-/* ===== Mô phỏng điện thoại thật cho App khách + App nội bộ =====
-   Dựng viền máy + thanh trạng thái + màn hình đúng kích thước máy
-   được chọn; nội dung cuộn trong màn hình, menu dính đáy màn hình.
-   Máy mô phỏng lớn hơn máy đang xem thì thu nhỏ nguyên chiếc cho
-   vừa, nhưng bề ngang màn hình bên trong vẫn đúng số đã chọn nên
-   chữ rớt dòng ra sao là thấy đúng như vậy. */
+/* ===== Web là web, app là app: mở link vào web, bấm App mới vào app =====
+   Không dựng khung máy mô phỏng, không khóa chiều cao theo
+   visualViewport (thanh địa chỉ/bàn phím co giãn không làm app
+   khựng hay cứng nữa). Chỉ giữ: chọn luồng mở đầu, cỡ chữ theo
+   bề ngang máy thật, và chiều cao đầu app cho lưới việc dính
+   đúng dưới đầu. Cuộn là cuộn tự nhiên của trang. */
 (function(){
 "use strict";
-var DEVICES = [
-  { name:"Máy nhỏ", w:320, h:568, kind:"small" },
-  { name:"Android", w:360, h:780, kind:"android" },
-  { name:"iPhone",  w:390, h:844, kind:"iphone" },
-  { name:"Máy lớn", w:430, h:932, kind:"iphone" }
-];
-var current = 2;          /* mặc định iPhone 390 × 844 */
-var fitWhole = true;      /* thu vừa cả chiếc máy trên màn hình đang xem */
-function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-
-var SB_ICONS =
-  '<span class="sb-icons" aria-hidden="true">' +
-  '<svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1" opacity=".45"/></svg>' +
-  '<svg width="16" height="11" viewBox="0 0 16 12" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 13 0M4 7a6.4 6.4 0 0 1 8 0"/><circle cx="8" cy="10" r="1.2" fill="#fff" stroke="none"/></svg>' +
-  '<svg width="25" height="12" viewBox="0 0 27 12" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="#fff" opacity=".55" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.5" height="7.2" rx="1.8" fill="#fff"/><path d="M24.6 4v4a2.2 2.2 0 0 0 0-4Z" fill="#fff" opacity=".55"/></svg>' +
-  '</span>';
-
-/* Nút lên/xuống thay thanh trượt: chỉ hiện khi còn cuộn được hướng đó */
-function updateScrollNav(scroller){
-  var navEl = scroller.parentNode.querySelector(".scroll-nav");
-  if (!navEl) return;
-  var max = scroller.scrollHeight - scroller.clientHeight;
-  var up = navEl.querySelector("[data-scroll-dir='-1']");
-  var down = navEl.querySelector("[data-scroll-dir='1']");
-  if (up) up.classList.toggle("show", max > 24 && scroller.scrollTop > 24);
-  if (down) down.classList.toggle("show", max > 24 && scroller.scrollTop < max - 24);
+function $$(sel, root){
+  return Array.prototype.slice.call((root || document).querySelectorAll(sel));
 }
-function updateAllScrollNavs(){
-  $$(".screen-scroll").forEach(updateScrollNav);
-}
-
-function buildPhone(phone){
-  var nav = phone.querySelector(".appnav");
-  var screen = document.createElement("div");
-  screen.className = "screen";
-  var bar = document.createElement("div");
-  bar.className = "statusbar";
-  bar.innerHTML = '<span class="sb-time">9:41</span><span class="island" aria-hidden="true"></span>' + SB_ICONS;
-  var scroller = document.createElement("div");
-  scroller.className = "screen-scroll";
-  while (phone.firstChild) scroller.appendChild(phone.firstChild);
-  if (nav) nav.parentNode.removeChild(nav);
-  screen.appendChild(bar);
-  screen.appendChild(scroller);
-  var scrollNav = document.createElement("div");
-  scrollNav.className = "scroll-nav";
-  scrollNav.innerHTML =
-    '<button type="button" data-scroll-dir="-1" aria-label="Cuộn lên">' +
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<path d="m6 15 6-6 6 6" stroke="currentColor" stroke-width="2.2" ' +
-    'stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-    '<button type="button" data-scroll-dir="1" aria-label="Cuộn xuống">' +
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" ' +
-    'stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
-  scrollNav.addEventListener("click", function(e){
-    var b = e.target.closest ? e.target.closest("[data-scroll-dir]") : null;
-    if (!b) return;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    scroller.scrollBy({
-      top: parseInt(b.dataset.scrollDir, 10) * Math.round(scroller.clientHeight * 0.72),
-      behavior: reduce ? "auto" : "smooth"
-    });
-  });
-  screen.appendChild(scrollNav);
-  scroller.addEventListener("scroll", function(){ updateScrollNav(scroller); },
-    { passive: true });
-  /* Nội dung trong máy đổi (đổi màn, sổ mục, chọn máy...) thì xét lại nút */
-  var queued = false;
-  new MutationObserver(function(){
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function(){ queued = false; updateScrollNav(scroller); });
-  }).observe(scroller, { childList: true, subtree: true, attributes: true,
-    attributeFilter: ["class", "style", "hidden"] });
-  if (window.ResizeObserver){
-    new ResizeObserver(function(){ updateScrollNav(scroller); }).observe(scroller);
-  }
-  if (nav) screen.appendChild(nav);
-  var homeBar = document.createElement("span");
-  homeBar.className = "home-bar";
-  homeBar.setAttribute("aria-hidden", "true");
-  screen.appendChild(homeBar);
-  ["vol-up", "vol-down", "power"].forEach(function(c){
-    var b = document.createElement("span");
-    b.className = "dev-btn " + c;
-    b.setAttribute("aria-hidden", "true");
-    phone.appendChild(b);
-  });
-  phone.appendChild(screen);
-  var fit = document.createElement("div");
-  fit.className = "device-fit";
-  phone.parentNode.insertBefore(fit, phone);
-  fit.appendChild(phone);
-}
-
-function buildPicker(stage){
-  var picker = document.createElement("div");
-  picker.className = "dev-picker";
-  picker.innerHTML =
-    '<div class="dp-row" role="group" aria-label="Chọn cỡ điện thoại mô phỏng">' +
-    DEVICES.map(function(d, i){
-      return '<button type="button" data-device="' + i + '" aria-pressed="' +
-        (i === current ? "true" : "false") + '">' + d.name +
-        '<small>' + d.w + ' × ' + d.h + '</small></button>';
-    }).join("") +
-    '</div>' +
-    '<div class="dev-readout"><span class="dev-info"></span>' +
-    '<button type="button" class="fit-toggle"></button></div>';
-  var fit = stage.querySelector(".device-fit");
-  stage.insertBefore(picker, fit);
-  picker.addEventListener("click", function(e){
-    var b = e.target.closest ? e.target.closest("[data-device]") : null;
-    if (b){ setDevice(parseInt(b.dataset.device, 10)); return; }
-    if (e.target.closest && e.target.closest(".fit-toggle")){
-      fitWhole = !fitWhole;
-      fitAll();
-    }
-  });
-}
-
-function setDevice(i){
-  current = i;
-  var d = DEVICES[i];
-  document.documentElement.style.setProperty("--devw", d.w + "px");
-  document.documentElement.style.setProperty("--devh", d.h + "px");
-  $$(".phone").forEach(function(phone){
-    phone.style.setProperty("--devw", d.w + "px");
-    phone.style.setProperty("--devh", d.h + "px");
-    phone.classList.toggle("dev-small", d.w <= 380);
-    phone.classList.toggle("dev-wide", d.w > 380);
-    phone.classList.toggle("dev-android", d.kind === "android");
-  });
-  $$(".dev-picker [data-device]").forEach(function(b){
-    b.setAttribute("aria-pressed", parseInt(b.dataset.device, 10) === i ? "true" : "false");
-  });
-  fitAll();
-}
-
-function fitAll(){
-  $$(".phone").forEach(function(phone){ phone.style.transform = "none"; });
-  requestAnimationFrame(updateAllScrollNavs);
-}
-function tickClock(){
-  var now = new Date();
-  var txt = now.getHours() + ":" + String(now.getMinutes()).padStart(2, "0");
-  $$(".sb-time").forEach(function(el){ el.textContent = txt; });
-}
-
-$$(".phone").forEach(buildPhone);
-/* Vào thẳng app như VNPT/Viettel: điện thoại mở app khách, máy tính
-   mở web (thẻ App hông phải trên web để vào app). */
-if (window.innerWidth > 820){
-  $$(".view").forEach(function(v){
-    v.classList.toggle("active", v.id === "view-home");
-  });
-}
+var lastW = 0;
 function syncRealDevice(){
-  var w = Math.min(window.innerWidth, 430);
-  /* Khóa chiều cao khung theo phần màn hình đang thấy thật: thanh địa
-     chỉ / bàn phím hiện lên thì khung co lại theo, không bung ra ngoài */
-  var h = window.visualViewport ?
-    Math.min(window.innerHeight, window.visualViewport.height) :
-    window.innerHeight;
-  document.documentElement.style.setProperty("--devw", w + "px");
-  document.documentElement.style.setProperty("--devh", h + "px");
+  var w = window.innerWidth;
+  if (w === lastW) return; /* chỉ đổi khi bề ngang đổi (xoay máy) */
+  lastW = w;
   $$(".phone").forEach(function(phone){
-    phone.style.setProperty("--devw", w + "px");
-    phone.style.setProperty("--devh", h + "px");
     phone.classList.toggle("dev-small", w <= 380);
     phone.classList.toggle("dev-wide", w > 380);
     phone.classList.remove("dev-android");
   });
-  fitAll();
 }
+window.fitAll = syncRealDevice;
 syncRealDevice();
-tickClock();
-setInterval(tickClock, 20000);
-var fitQueued = false;
-window.addEventListener("resize", function(){
-  if (fitQueued) return;
-  fitQueued = true;
-  requestAnimationFrame(function(){ fitQueued = false; syncRealDevice(); });
-});
+window.addEventListener("resize", syncRealDevice);
 window.addEventListener("orientationchange", function(){
   setTimeout(syncRealDevice, 120);
 });
-/* Thanh địa chỉ / bàn phím điện thoại co giãn thì khóa lại khung máy ngay */
-if (window.visualViewport){
-  window.visualViewport.addEventListener("resize", function(){
-    if (fitQueued) return;
-    fitQueued = true;
-    requestAnimationFrame(function(){ fitQueued = false; syncRealDevice(); });
-  });
+/* WEB LÀ WEB, APP LÀ APP: mở link là vào WEB trang chủ ở mọi cỡ
+   máy (điện thoại cũng vậy). Chỉ bấm thẻ App hông phải mới vào
+   app; trong app bấm Web ở menu dưới mới ra web. */
+$$(".view").forEach(function(v){
+  v.classList.toggle("active", v.id === "view-home");
+});
+if (typeof syncAppOpen === "function") syncAppOpen();
+/* Chiều cao đầu app đang hiện: lưới việc + điểm nhảy mục
+   dính/nằm đúng dưới đầu cố định, mọi cỡ máy. */
+function syncHeadH(){
+  var head = document.querySelector(".view.active .phone .idhead");
+  if (head && head.offsetHeight)
+    document.documentElement.style.setProperty("--headh", head.offsetHeight + "px");
+}
+if (window.ResizeObserver){
+  var ro = new ResizeObserver(syncHeadH);
+  $$(".phone .idhead").forEach(function(h){ ro.observe(h); });
 }
 document.addEventListener("click", function(e){
-  if (e.target.closest && e.target.closest("[data-goto],[data-open-screen],[data-access]")){
-    requestAnimationFrame(fitAll);
-    setTimeout(fitAll, 350);
-  }
+  if (e.target.closest && e.target.closest("[data-goto],[data-appscreen],[data-appnav],[data-access]"))
+    requestAnimationFrame(syncHeadH);
 });
+syncHeadH();
 })();
 </script>
 
@@ -14805,8 +15063,8 @@ document.addEventListener("click", function(e){
       var dir = parseInt(b.dataset.sideScroll, 10) || 1;
       var reduce = window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      home.scrollBy({
-        top: dir * Math.round(home.clientHeight * 0.82),
+      window.scrollBy({
+        top: dir * Math.round(window.innerHeight * 0.82),
         behavior: reduce ? "auto" : "smooth"
       });
     }
