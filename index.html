@@ -395,6 +395,10 @@ button.dg-go{background:none;border:0;font:inherit;text-align:left;min-height:32
 .viewfinder{position:relative;border:3px solid var(--sky);border-radius:var(--r-lg);min-height:190px;
   display:grid;place-items:center;background:var(--ice);margin-bottom:15px;overflow:hidden;text-align:center;padding:16px}
 .viewfinder img{max-width:100%;max-height:250px;border-radius:var(--r);display:none}
+/* Chụp xong hình phóng full khung chẩn đoán */
+.viewfinder.has-photo{padding:0}
+.viewfinder.has-photo img{width:100%;height:100%;max-width:none;max-height:none;
+  aspect-ratio:4/3;object-fit:cover;border-radius:0}
 .viewfinder .vf-txt{color:var(--blue);font-weight:700;font-size:14.5px}
 .scanline{position:absolute;left:8px;right:8px;height:4px;border-radius:2px;background:var(--sky);
   box-shadow:0 0 14px rgba(2,132,199,.8);display:none;animation:scanmove 1.1s ease-in-out infinite alternate}
@@ -610,6 +614,8 @@ button.dg-go{background:none;border:0;font:inherit;text-align:left;min-height:32
 .sent-note{display:none;background:var(--ok-bg);border:1.5px solid #B7E2CF;color:#0B5C43;
   border-radius:var(--r);padding:13px 15px;font-size:14px;font-weight:600}
 .sent-note.show{display:block}
+.btn.primary.book-done{background:#0E7C5B;border-color:#0E7C5B}
+.btn.primary.book-done:hover{background:#0B6B4F;border-color:#0B6B4F}
 .contact-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:20px;text-align:center}
 .contact-card .avatar{width:74px;height:74px;border-radius:var(--r-lg);margin:0 auto 12px;
   background:linear-gradient(160deg,var(--sky),var(--blue));display:grid;place-items:center}
@@ -2597,6 +2603,15 @@ input.phone-ok{border-color:var(--ok) !important;box-shadow:0 0 0 2px rgba(14,12
 .send-thumb .no{position:absolute;left:3px;bottom:3px;min-width:20px;height:20px;padding:0 5px;
   border-radius:7px;background:rgba(11,42,68,.78);color:#fff;font-size:11px;font-weight:800;
   display:grid;place-items:center}
+/* Chụp xong hình phóng full khung: hình mới nhất chiếm trọn khung,
+   hàng hình nhỏ nằm dưới đáy khung, chạm hình nhỏ nào hình đó lên full */
+.send-frame.has-photo{padding:0}
+.send-big{width:100%}
+.send-big[hidden]{display:none}
+.send-big img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.send-frame.has-photo .send-thumbs{position:absolute;left:8px;right:8px;bottom:8px;width:auto}
+.send-thumb{cursor:pointer}
+.send-thumb.on{border-color:#fff;outline:2px solid var(--sky);outline-offset:1px}
 .send-foot{display:flex;align-items:center;gap:10px;margin-top:9px}
 .send-foot .info{flex:1;min-width:0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.45}
 .up-small{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;
@@ -3669,6 +3684,67 @@ body.app-open .appscreen[data-screen="toi"].active{min-height:0}
 #view-client .appscreen[data-screen="home"] .sec-title{flex:none}
 #view-client .appscreen[data-screen="home"] #clientPopular{
   flex:1.3 1 auto;grid-auto-rows:1fr}
+
+/* ===== NÚT TRONG APP ÔM VỪA CHỮ + ICON (chốt cuối) =====
+   Nút Chụp hình máy trong khung quét trước đây giãn hết bề ngang
+   màn hình; nay thu ngắn vừa chữ + icon, canh giữa khung quét.
+   Rà luôn hết nút bấm trong app (khách + nội bộ, tấm mở trong app,
+   khung quét, nhắc việc): nút nào cũng ôm vừa chữ + icon, đệm hai
+   bên cân nhau, không kéo giãn hết màn hình, không ép bề ngang tối
+   thiểu. Nút lẻ canh giữa, hai/ba nút một hàng gom giữa, chật thì
+   tự xuống hàng chứ không bóp chữ. Chỉ giữ nguyên bề ngang cho
+   cần gạt chọn (Khách/Nội bộ, Chụp hình/Quét mã vạch), ô sổ xuống,
+   hàng danh sách, lưới icon máy và hàng chọn ngày/thanh toán —
+   đó là thanh chọn theo khung, không phải nút bấm lẻ. Web giữ nguyên. */
+.face-scan-actions{display:flex;justify-content:center}
+.face-scan-actions .btn{width:fit-content;max-width:100%;min-width:0;
+  flex:0 1 auto;min-height:48px;padding:10px 20px;white-space:nowrap}
+.phone .btn,.sheet.for-phone .btn,.sheet.for-client .btn,
+.sheet.for-tool .btn,.reminder-panel .btn{
+  width:fit-content;max-width:100%;min-width:0;flex:0 1 auto;
+  padding-left:16px;padding-right:16px}
+.phone .btn.wide,.sheet.for-phone .btn.wide,.sheet.for-client .btn.wide,
+.sheet.for-tool .btn.wide{width:fit-content;min-width:0;
+  margin-left:auto;margin-right:auto}
+.phone .stack{justify-items:center}
+.phone .access-actions{grid-template-columns:auto;justify-content:center;
+  justify-items:center}
+.phone .access-actions .btn{width:fit-content;min-width:0;
+  padding-left:18px;padding-right:18px}
+.phone .support-home .btn,.phone .advance-request .btn,
+.phone .support-form .btn{min-width:0}
+.phone .face-avatar-row .btn{flex:0 1 auto}
+.phone .lookup-row .btn{align-self:center}
+/* Hàng nút đôi/ba: gom giữa, mỗi nút ôm chữ, chật tự xuống hàng */
+.phone .job-actions,.phone .appt-detail-actions,.phone .support-actions,
+.phone .profile-actions,.phone .user-actions,.phone .staff-detail-actions,
+.phone .staff-form-actions,.phone .face-actions,.phone .attendance-actions,
+.phone .attendance-actions .duo-actions,.phone .map-card .map-actions,
+.phone .duo,.phone .hero-actions,.phone .layer-btns,
+.sheet.for-phone .diag-actions,.sheet.for-client .diag-actions,
+.reminder-panel .reminder-actions{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.phone .map-card .map-actions .btn,.phone .staff-form-actions .btn,
+.phone .face-actions .btn,.phone .layer-btns .btn{
+  flex:0 1 auto;min-width:0}
+.phone .profile-actions button,.phone .user-actions button,
+.phone .staff-detail-actions button{width:fit-content;max-width:100%;
+  flex:0 1 auto;padding-left:14px;padding-right:14px;white-space:nowrap}
+/* Nút nhỏ / nút duyệt / nút giá ưu đãi / nút chụp chọn hình: ôm chữ */
+.phone .mini-btn{width:fit-content;max-width:100%;flex:0 1 auto;
+  padding-left:13px;padding-right:13px}
+.phone .approve{width:fit-content;max-width:100%;flex:0 1 auto;
+  justify-self:center;padding-left:15px;padding-right:15px}
+.phone .promo .price{width:fit-content;max-width:100%;
+  align-self:flex-start;padding-left:15px;padding-right:15px;
+  white-space:nowrap}
+.phone .lib-photo-btn{width:fit-content;max-width:100%;
+  justify-self:center;padding-left:16px;padding-right:16px;
+  white-space:nowrap}
+/* Vào ca / Ra ca: ôm chữ + icon, gom giữa cùng nút định vị */
+.phone .mgr-shift-actions{justify-content:center}
+.phone .mgr-shift-btn{flex:0 1 auto;width:fit-content;max-width:100%;
+  padding-left:18px;padding-right:18px;white-space:nowrap}
 </style>
 </head>
 <body data-authenticated="false">
@@ -3941,6 +4017,7 @@ body.app-open .appscreen[data-screen="toi"].active{min-height:0}
                   <span class="se-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3" stroke="#005BAC" stroke-width="1.9"/><circle cx="12" cy="13.5" r="3.4" stroke="#0284C7" stroke-width="1.9"/><path d="M8.5 7 10 4h4l1.5 3" stroke="#005BAC" stroke-width="1.9" stroke-linejoin="round"/></svg></span>
                   <b>Bấm mở camera chụp hình máy trực tiếp</b>
                 </div>
+                <div class="send-big" id="clientPhotoBig" hidden><img id="clientPhotoBigImg" alt="Hình máy vừa chụp, phóng full khung"></div>
                 <div class="send-thumbs" id="clientPhotoThumbs"></div>
               </div>
               <div class="send-foot">
@@ -4093,8 +4170,8 @@ body.app-open .appscreen[data-screen="toi"].active{min-height:0}
               <label class="lb" for="bookContent"><svg class="h-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 6.5 3 3"/></svg>Nội dung hẹn</label>
               <textarea id="bookContent" placeholder="Gõ thêm tình trạng máy, vị trí nhà…">Sửa máy lạnh: </textarea>
             </div>
-            <button class="btn primary wide" type="button" id="bookSend"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg>Đặt hẹn</button>
-            <p class="sent-note" id="bookSent">Đã sao chép lịch hẹn để dán gửi Zalo, thông tin cũng đã vào mục Khách ở menu dưới.</p>
+            <button class="btn primary wide" type="button" id="bookSend"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg><span id="bookSendTxt">Đặt hẹn</span></button>
+            <p class="sent-note" id="bookSent"><b>Đặt hẹn thành công.</b> Đã sao chép lịch hẹn để dán gửi Zalo, thông tin cũng đã vào mục Khách ở menu dưới.</p>
           </div>
         </div>
         <div class="appscreen" data-screen="lienhe">
@@ -4773,7 +4850,7 @@ body.app-open .appscreen[data-screen="toi"].active{min-height:0}
               <li><b>Nhân viên cần hỗ trợ</b>: ở màn <b>Công việc</b>, cuối đề mục <b>Việc của tôi</b> là <b>Xin hỗ trợ</b>: chọn <b>Công việc được giao</b> ở ô sổ xuống dài, <b>Nội dung hỗ trợ</b>, điền <b>Vị trí hỗ trợ</b> (chọn việc là tự điền địa chỉ khách; chạm bản đồ ngay dưới ô Vị trí hỗ trợ để định vị, địa chỉ tự nhảy vào ô, sửa lại được), <b>Thêm người phụ sửa chữa</b> (thêm 1, 2, 3… nhân sự), chọn <b>Thời gian từ–đến</b> rồi bấm <b>Gửi hỗ trợ</b>; cũng xin được ngay trong chi tiết lịch hẹn/việc đang làm. Yêu cầu hiện ngay trong app của Quản lý (màn Công việc) để điều phối, không phải qua web.</li>
               <li><b>Mở Ca sửa</b> hoặc <b>Mở Lịch hẹn</b>: nhảy về đúng màn chi tiết của việc đang chọn.</li>
               <li>Khách đặt lịch hẹn mới sẽ tự vào hàng <b>Chưa giao nhân viên</b> ở cả Lịch hẹn, Giao việc và web nội bộ.</li>
-              <li>Khách chọn ngày trên <b>tờ lịch tháng</b> hiện sẵn trong màn Lịch hẹn: mỗi tháng một màu riêng, bấm <b>‹ ›</b> hoặc vuốt trên tờ lịch để sang tháng khác (hẹn trước tới 12 tháng), bấm ngày mờ ở đầu/cuối tờ lịch cũng lật sang tháng đó, bấm <b>Hôm nay</b> để về tháng này. Chạm ô lịch nhỏ cạnh Hôm nay/Ngày mai/Ngày kia để thu hoặc mở lại tờ lịch. Chọn <b>Hôm nay</b> thì đầu trái thanh giờ nhảy tới giờ hiện tại của máy và hiện <b>ổ khóa</b> khóa cứng tại đó; gửi xong lịch hẹn tự đồng bộ sang Lịch hẹn/Giao việc nội bộ và web nội bộ.</li>
+              <li>Khách chọn ngày trên <b>tờ lịch tháng</b> hiện sẵn trong màn Lịch hẹn: mỗi tháng một màu riêng, bấm <b>‹ ›</b> hoặc vuốt trên tờ lịch để sang tháng khác (hẹn trước tới 12 tháng), bấm ngày mờ ở đầu/cuối tờ lịch cũng lật sang tháng đó, bấm <b>Hôm nay</b> để về tháng này. Chạm ô lịch nhỏ cạnh Hôm nay/Ngày mai/Ngày kia để thu hoặc mở lại tờ lịch. Chọn <b>Hôm nay</b> thì đầu trái thanh giờ nhảy tới giờ hiện tại của máy và hiện <b>ổ khóa</b> khóa cứng tại đó; khách bấm <b>Đặt hẹn</b> thì nút chuyển <b>Chấp nhận</b>, bấm <b>Chấp nhận</b> mới gửi lịch và nút chuyển <b>Đặt hẹn thành công</b> (sửa lại thông tin thì nút trả về Đặt hẹn); gửi xong lịch hẹn tự đồng bộ sang Lịch hẹn/Giao việc nội bộ và web nội bộ.</li>
               <li>Khách chưa đặt lịch thì màn Lịch hẹn vào thẳng form đặt lịch, không hiện khung trống; gửi lịch xong thẻ lịch hẹn của khách hiện ở đầu màn. Màn Công việc hiện tờ lịch tháng luôn, ngày không có hẹn là tờ lịch bình thường.</li>
             </ul>
 
@@ -5938,6 +6015,7 @@ function handleDiagPhoto(file){
   var img = $("#diagPhotoPreview");
   img.src = URL.createObjectURL(file);
   img.style.display = "block";
+  $("#viewfinder").classList.add("has-photo");
   $("#vfText").style.display = "none";
   $("#diagResult").classList.remove("show");
   scanning($("#viewfinder"), function(){
@@ -6212,7 +6290,7 @@ $$("input[type='tel']").forEach(setupPhoneCheck);
 
 /* ---------- App khách: 3 bước ---------- */
 var clientState = { device:null, fault:"", photoName:"", photoKB:0,
-  photos:[], code:"", photoMode:"photo", bookAutoDetail:"" };
+  photos:[], bigPhoto:0, code:"", photoMode:"photo", bookAutoDetail:"" };
 var CLIENT_PHOTO_MAX = 5;
 /* Bấm khung hình: lần đầu mở màn hình chụp (camera), không chụp /
    đã có hình trong máy thì bấm thêm một lần nữa là vào lấy hình có
@@ -6362,12 +6440,31 @@ function syncClientPhotos(){
   var box = $("#clientPhotoThumbs");
   box.classList.toggle("has", n > 0);
   $("#clientPhotoEmpty").style.display = n ? "none" : "";
+  /* Hình đang chọn phóng full khung; chụp xong hình mới nhất tự lên full */
+  if (clientState.bigPhoto >= n) clientState.bigPhoto = Math.max(0, n - 1);
+  if (clientState.bigPhoto < 0) clientState.bigPhoto = 0;
+  var frame = $("#clientUpload");
+  frame.classList.toggle("has-photo", n > 0);
+  var big = $("#clientPhotoBig"), bigImg = $("#clientPhotoBigImg");
+  big.hidden = !n;
+  if (n){
+    bigImg.src = clientState.photos[clientState.bigPhoto].url;
+    bigImg.alt = "Hình máy " + (clientState.bigPhoto + 1) + " phóng full khung";
+  } else bigImg.removeAttribute("src");
   box.innerHTML = clientState.photos.map(function(p, i){
-    return '<span class="send-thumb"><img src="' + p.url + '" alt="Hình máy ' + (i + 1) + '">' +
+    return '<span class="send-thumb' + (i === clientState.bigPhoto ? " on" : "") +
+      '" data-big-photo="' + i + '"><img src="' + p.url + '" alt="Hình máy ' + (i + 1) + '">' +
       '<span class="no" aria-hidden="true">' + (i + 1) + "</span>" +
       '<button class="rm" type="button" data-rm-photo="' + i +
       '" aria-label="Xóa hình ' + (i + 1) + '">✕</button></span>';
   }).join("");
+  $$("[data-big-photo]", box).forEach(function(t){
+    t.addEventListener("click", function(e){
+      e.stopPropagation();
+      clientState.bigPhoto = parseInt(t.dataset.bigPhoto, 10);
+      syncClientPhotos();
+    });
+  });
   $$("[data-rm-photo]", box).forEach(function(b){
     b.addEventListener("click", function(e){
       e.stopPropagation();
@@ -6431,6 +6528,7 @@ function addClientPhotos(files){
   });
   if (list.length > room)
     toast("Tối đa 5 hình — em chỉ nhận thêm " + room + " hình");
+  if (added) clientState.bigPhoto = clientState.photos.length - 1;
   syncClientPhotos();
   return added;
 }
@@ -6443,7 +6541,7 @@ function openClientCamera(){
 }
 function tapClientPhotoFrame(){ openClientCamera(); }
 $("#clientUpload").addEventListener("click", function(e){
-  if (e.target.closest && e.target.closest("[data-rm-photo]")) return;
+  if (e.target.closest && e.target.closest("[data-rm-photo],[data-big-photo]")) return;
   tapClientPhotoFrame();
 });
 $("#clientUpload").addEventListener("keydown", function(e){
@@ -14123,6 +14221,24 @@ var BOOK_TOPIC_BY_DEVICE = {
   "quat-dieu-hoa":"Sửa quạt điều hòa"
 };
 var bookState = { topic:BOOK_TOPICS[0], autoTopic:BOOK_TOPICS[0], date:new Date(), otherTime:false };
+/* Nút đặt hẹn 3 trạng thái: Đặt hẹn → bấm xong chuyển Chấp nhận →
+   bấm Chấp nhận mới gửi lịch và chuyển Đặt hẹn thành công.
+   Sửa lại bất kỳ ô nào thì nút trả về Đặt hẹn, phải chấp nhận lại. */
+var bookSendState = "idle";
+function setBookSendState(state){
+  bookSendState = state;
+  var txt = $("#bookSendTxt");
+  if (txt) txt.textContent = state === "confirm" ? "Chấp nhận" :
+    state === "done" ? "Đặt hẹn thành công" : "Đặt hẹn";
+  var btn = $("#bookSend");
+  if (btn) btn.classList.toggle("book-done", state === "done");
+}
+function resetBookSend(){
+  if (bookSendState === "idle") return;
+  setBookSendState("idle");
+  var note = $("#bookSent");
+  if (note) note.classList.remove("show");
+}
 $("#topicList").innerHTML = BOOK_TOPICS.map(function(t,i){
   return '<button type="button" role="option" data-topic="' + esc(t) + '" aria-selected="' + (i===0) + '">' +
     esc(t) + '<svg class="tick" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
@@ -14165,6 +14281,7 @@ function renderBookChosenSub(){
   sub.hidden = !detail;
 }
 function setBookTopic(t){
+  resetBookSend();
   bookState.topic = t;
   $("#topicBtnTxt").textContent = t;
   $$("#topicList button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.topic === t ? "true" : "false"); });
@@ -14464,6 +14581,7 @@ function fmtBookDate(d){
   return dow + " " + d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear();
 }
 $("#bookSend").addEventListener("click", function(){
+  if (bookSendState === "done"){ toast("Đặt hẹn thành công"); return; }
   var name = $("#bookName").value.trim();
   var phone = $("#bookPhone").value.trim();
   if (!name){ toast("Anh chị ghi họ tên giúp em"); $("#bookName").focus(); return; }
@@ -14478,6 +14596,8 @@ $("#bookSend").addEventListener("click", function(){
   if (!$("#bookAddress").value.trim() && !locatedCoords.bookAddress){
     toast("Ghi địa chỉ hẹn, hoặc chạm bản đồ lấy vị trí giúp em"); $("#bookAddress").focus(); return;
   }
+  /* Bấm Đặt hẹn mới chuyển qua Chấp nhận; bấm Chấp nhận mới gửi lịch */
+  if (bookSendState !== "confirm"){ setBookSendState("confirm"); return; }
   var timeTxt = bookState.otherTime
     ? ($("#bookOtherTime").value.trim() || "Giờ anh chị tự chọn")
     : ($("#trangeVal").textContent);
@@ -14533,8 +14653,16 @@ $("#bookSend").addEventListener("click", function(){
   if (typeof dgAutoSync === "function") dgAutoSync();
   /* Đặt hẹn xong ở lại trong app, không tự nhảy ra Zalo/web.
      Nội dung đã sao chép sẵn, khách muốn nhắn thì tự bấm nút nhắn. */
-  copyText(lines.join("\n"), "Đã đặt hẹn · đã sao chép lịch hẹn để dán gửi Zalo");
+  copyText(lines.join("\n"), "Đặt hẹn thành công");
+  setBookSendState("done");
   $("#bookSent").classList.add("show");
+});
+/* Sửa lại thông tin hẹn thì nút trả về Đặt hẹn, bấm Chấp nhận lại mới gửi */
+$$("#bookName,#bookPhone,#bookAddress,#bookExtra,#bookContent,#bookOtherTime,#timeFrom,#timeTo").forEach(function(el){
+  el.addEventListener("input", resetBookSend);
+});
+$$("#bookQuick,#calGrid,#calPrev,#calNext,#calToday,#bookTimeOther,#bookMapBox").forEach(function(el){
+  el.addEventListener("click", resetBookSend);
 });
 /* Gửi yêu cầu sửa: chép nội dung gửi Zalo + vào mục Khách */
 var _origClientSend = $("#clientSend");
