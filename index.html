@@ -616,6 +616,8 @@ button.dg-go{background:none;border:0;font:inherit;text-align:left;min-height:32
 .sent-note.show{display:block}
 .btn.primary.book-done{background:#0E7C5B;border-color:#0E7C5B}
 .btn.primary.book-done:hover{background:#0B6B4F;border-color:#0B6B4F}
+.btn.primary.book-fail{background:#B42318;border-color:#B42318}
+.btn.primary.book-fail:hover{background:#912018;border-color:#912018}
 .contact-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:20px;text-align:center}
 .contact-card .avatar{width:74px;height:74px;border-radius:var(--r-lg);margin:0 auto 12px;
   background:linear-gradient(160deg,var(--sky),var(--blue));display:grid;place-items:center}
@@ -3745,6 +3747,25 @@ body.app-open .appscreen[data-screen="toi"].active{min-height:0}
 .phone .mgr-shift-actions{justify-content:center}
 .phone .mgr-shift-btn{flex:0 1 auto;width:fit-content;max-width:100%;
   padding-left:18px;padding-right:18px;white-space:nowrap}
+
+/* ===== ĐẦU XANH VUÔNG, TRÀN HẾT MÉP (chốt cuối) =====
+   Khối xanh trên cùng không bo góc tròn nữa: vuông góc, tràn hết
+   bề ngang ra hai mép màn hình, sát mí trên không hở khoảng trắng.
+   Lớp cũ .phone.dev-small{border-radius:44px} (máy hẹp) thắng các
+   quy tắc .phone{border-radius:0} phía dưới nên đầu xanh bị cắt
+   bo tròn hai góc trên trên máy thật — nay khóa cứng bằng lớp cuối
+   này cho cả app khách, app nội bộ và đầu xanh trang web. */
+.phone,.phone.dev-small,.phone.dev-wide,.screen,.device-fit,
+.phone-stage,#view-client,#view-tech{border-radius:0!important}
+.idhead,.phone .idhead,#view-home .idhead,#view-tech .phone .idhead{
+  border-radius:0!important;width:100%;max-width:100%;
+  margin:0!important}
+body.app-open .phone{padding:0!important}
+body.app-open .phone-stage{padding:0!important}
+@media (max-width:430px){
+  body.app-open .phone{width:100%!important;max-width:100%!important;
+    margin:0!important}
+}
 </style>
 </head>
 <body data-authenticated="false">
@@ -4850,7 +4871,7 @@ body.app-open .appscreen[data-screen="toi"].active{min-height:0}
               <li><b>Nhân viên cần hỗ trợ</b>: ở màn <b>Công việc</b>, cuối đề mục <b>Việc của tôi</b> là <b>Xin hỗ trợ</b>: chọn <b>Công việc được giao</b> ở ô sổ xuống dài, <b>Nội dung hỗ trợ</b>, điền <b>Vị trí hỗ trợ</b> (chọn việc là tự điền địa chỉ khách; chạm bản đồ ngay dưới ô Vị trí hỗ trợ để định vị, địa chỉ tự nhảy vào ô, sửa lại được), <b>Thêm người phụ sửa chữa</b> (thêm 1, 2, 3… nhân sự), chọn <b>Thời gian từ–đến</b> rồi bấm <b>Gửi hỗ trợ</b>; cũng xin được ngay trong chi tiết lịch hẹn/việc đang làm. Yêu cầu hiện ngay trong app của Quản lý (màn Công việc) để điều phối, không phải qua web.</li>
               <li><b>Mở Ca sửa</b> hoặc <b>Mở Lịch hẹn</b>: nhảy về đúng màn chi tiết của việc đang chọn.</li>
               <li>Khách đặt lịch hẹn mới sẽ tự vào hàng <b>Chưa giao nhân viên</b> ở cả Lịch hẹn, Giao việc và web nội bộ.</li>
-              <li>Khách chọn ngày trên <b>tờ lịch tháng</b> hiện sẵn trong màn Lịch hẹn: mỗi tháng một màu riêng, bấm <b>‹ ›</b> hoặc vuốt trên tờ lịch để sang tháng khác (hẹn trước tới 12 tháng), bấm ngày mờ ở đầu/cuối tờ lịch cũng lật sang tháng đó, bấm <b>Hôm nay</b> để về tháng này. Chạm ô lịch nhỏ cạnh Hôm nay/Ngày mai/Ngày kia để thu hoặc mở lại tờ lịch. Chọn <b>Hôm nay</b> thì đầu trái thanh giờ nhảy tới giờ hiện tại của máy và hiện <b>ổ khóa</b> khóa cứng tại đó; khách bấm <b>Đặt hẹn</b> thì nút chuyển <b>Chấp nhận</b>, bấm <b>Chấp nhận</b> mới gửi lịch và nút chuyển <b>Đặt hẹn thành công</b> (sửa lại thông tin thì nút trả về Đặt hẹn); gửi xong lịch hẹn tự đồng bộ sang Lịch hẹn/Giao việc nội bộ và web nội bộ.</li>
+              <li>Khách chọn ngày trên <b>tờ lịch tháng</b> hiện sẵn trong màn Lịch hẹn: mỗi tháng một màu riêng, bấm <b>‹ ›</b> hoặc vuốt trên tờ lịch để sang tháng khác (hẹn trước tới 12 tháng), bấm ngày mờ ở đầu/cuối tờ lịch cũng lật sang tháng đó, bấm <b>Hôm nay</b> để về tháng này. Chạm ô lịch nhỏ cạnh Hôm nay/Ngày mai/Ngày kia để thu hoặc mở lại tờ lịch. Chọn <b>Hôm nay</b> thì đầu trái thanh giờ nhảy tới giờ hiện tại của máy và hiện <b>ổ khóa</b> khóa cứng tại đó; khách bấm <b>Đặt hẹn</b> một lần là gửi lịch luôn, thành công nút chuyển xanh <b>Đặt hẹn thành công</b>, chưa đủ/chưa đúng thông tin nút chuyển đỏ <b>Chưa thành công · Bấm lại</b> (sửa lại thông tin thì nút trả về Đặt hẹn); gửi xong lịch hẹn tự đồng bộ sang Lịch hẹn/Giao việc nội bộ và web nội bộ.</li>
               <li>Khách chưa đặt lịch thì màn Lịch hẹn vào thẳng form đặt lịch, không hiện khung trống; gửi lịch xong thẻ lịch hẹn của khách hiện ở đầu màn. Màn Công việc hiện tờ lịch tháng luôn, ngày không có hẹn là tờ lịch bình thường.</li>
             </ul>
 
@@ -14221,17 +14242,27 @@ var BOOK_TOPIC_BY_DEVICE = {
   "quat-dieu-hoa":"Sửa quạt điều hòa"
 };
 var bookState = { topic:BOOK_TOPICS[0], autoTopic:BOOK_TOPICS[0], date:new Date(), otherTime:false };
-/* Nút đặt hẹn 3 trạng thái: Đặt hẹn → bấm xong chuyển Chấp nhận →
-   bấm Chấp nhận mới gửi lịch và chuyển Đặt hẹn thành công.
-   Sửa lại bất kỳ ô nào thì nút trả về Đặt hẹn, phải chấp nhận lại. */
+/* Nút đặt hẹn 2 trạng thái: Đặt hẹn → bấm một lần gửi luôn, thành công
+   nút chuyển xanh "Đặt hẹn thành công"; chưa gửi được (thiếu/sai thông
+   tin) nút chuyển đỏ "Chưa thành công · Bấm lại", bấm lại là gửi lại.
+   Không có bước Chấp nhận ở giữa. Sửa lại bất kỳ ô nào thì nút trả về
+   Đặt hẹn. */
 var bookSendState = "idle";
 function setBookSendState(state){
   bookSendState = state;
   var txt = $("#bookSendTxt");
-  if (txt) txt.textContent = state === "confirm" ? "Chấp nhận" :
+  if (txt) txt.textContent = state === "fail" ? "Chưa thành công · Bấm lại" :
     state === "done" ? "Đặt hẹn thành công" : "Đặt hẹn";
   var btn = $("#bookSend");
-  if (btn) btn.classList.toggle("book-done", state === "done");
+  if (btn){
+    btn.classList.toggle("book-done", state === "done");
+    btn.classList.toggle("book-fail", state === "fail");
+  }
+}
+function failBookSend(msg, focusEl){
+  setBookSendState("fail");
+  toast(msg);
+  if (focusEl) focusEl.focus();
 }
 function resetBookSend(){
   if (bookSendState === "idle") return;
@@ -14584,20 +14615,19 @@ $("#bookSend").addEventListener("click", function(){
   if (bookSendState === "done"){ toast("Đặt hẹn thành công"); return; }
   var name = $("#bookName").value.trim();
   var phone = $("#bookPhone").value.trim();
-  if (!name){ toast("Anh chị ghi họ tên giúp em"); $("#bookName").focus(); return; }
-  if (!validPhone(phone)){ toast("Số điện thoại chưa đúng, nhập đủ 10 số giúp em"); $("#bookPhone").focus(); return; }
+  if (!name){ failBookSend("Anh chị ghi họ tên giúp em", $("#bookName")); return; }
+  if (!validPhone(phone)){ failBookSend("Số điện thoại chưa đúng, nhập đủ 10 số giúp em", $("#bookPhone")); return; }
   var pickedTime = syncTime();
   if (!bookState.otherTime && !pickedTime.valid){
-    toast("Đã quá giờ hôm nay"); return;
+    failBookSend("Đã quá giờ hôm nay"); return;
   }
   if (bookState.otherTime && !$("#bookOtherTime").value.trim()){
-    toast("Anh chị ghi giờ hẹn giúp em, ví dụ 18:30"); $("#bookOtherTime").focus(); return;
+    failBookSend("Anh chị ghi giờ hẹn giúp em, ví dụ 18:30", $("#bookOtherTime")); return;
   }
   if (!$("#bookAddress").value.trim() && !locatedCoords.bookAddress){
-    toast("Ghi địa chỉ hẹn, hoặc chạm bản đồ lấy vị trí giúp em"); $("#bookAddress").focus(); return;
+    failBookSend("Ghi địa chỉ hẹn, hoặc chạm bản đồ lấy vị trí giúp em", $("#bookAddress")); return;
   }
-  /* Bấm Đặt hẹn mới chuyển qua Chấp nhận; bấm Chấp nhận mới gửi lịch */
-  if (bookSendState !== "confirm"){ setBookSendState("confirm"); return; }
+  /* Bấm Đặt hẹn một lần là gửi lịch luôn, không qua bước Chấp nhận */
   var timeTxt = bookState.otherTime
     ? ($("#bookOtherTime").value.trim() || "Giờ anh chị tự chọn")
     : ($("#trangeVal").textContent);
@@ -14657,7 +14687,7 @@ $("#bookSend").addEventListener("click", function(){
   setBookSendState("done");
   $("#bookSent").classList.add("show");
 });
-/* Sửa lại thông tin hẹn thì nút trả về Đặt hẹn, bấm Chấp nhận lại mới gửi */
+/* Sửa lại thông tin hẹn thì nút trả về Đặt hẹn, bấm một lần là gửi lại */
 $$("#bookName,#bookPhone,#bookAddress,#bookExtra,#bookContent,#bookOtherTime,#timeFrom,#timeTo").forEach(function(el){
   el.addEventListener("input", resetBookSend);
 });
